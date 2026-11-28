@@ -152717,14 +152717,14 @@
     ]
   },
   "collectorStatus": {
-    "capturedAt": "2026-11-28T03:22:19.755Z",
+    "capturedAt": "2026-11-28T22:19:14.381Z",
     "results": [
       {
         "id": "madrid-carlton",
         "status": "blocked",
         "state": "blocked",
         "error": "confirming specific dates: 요금 전환 상태: blocked",
-        "capturedAt": "2026-11-28T03:19:40.613Z",
+        "capturedAt": "2026-11-28T22:16:50.603Z",
         "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/",
         "diagnostics": {
           "stage": "confirming specific dates",
@@ -152997,7 +152997,7 @@
         "status": "blocked",
         "state": "blocked",
         "error": "confirming specific dates: 요금 전환 상태: blocked",
-        "capturedAt": "2026-11-28T03:20:10.536Z",
+        "capturedAt": "2026-11-28T22:17:26.708Z",
         "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
         "diagnostics": {
           "stage": "confirming specific dates",
@@ -153306,21 +153306,21 @@
       },
       {
         "id": "bordeaux-moxy",
-        "status": "blocked",
-        "state": "blocked",
-        "error": "confirming specific dates: 요금 전환 상태: blocked",
-        "capturedAt": "2026-11-28T03:21:37.642Z",
+        "status": "error",
+        "state": "calendar-unavailable",
+        "error": "opening date picker: locator.click: Timeout 15000ms exceeded.",
+        "capturedAt": "2026-11-28T22:18:20.279Z",
         "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
         "diagnostics": {
-          "stage": "confirming specific dates",
+          "stage": "opening date picker",
           "responseStatus": null,
-          "finalUrl": "https://www.marriott.com/reservation/availabilitySearch.mi?destinationAddress.country=&lengthOfStay=2&fromDate=04%2F10%2F2027&toDate=04%2F12%2F2027&numberOfRooms=1&numberOfAdults=2&guestCountBox=2+Adults+Per+Room&childrenCountBox=0+Children+Per+Room&roomCountBox=1+Rooms&childrenCount=0&childrenAges=&clusterCode=none&corporateCode=&groupCode=&isHwsGroupSearch=true&propertyCode=BODOX&useRewardsPoints=false&flexibleDateSearch=false&t-start=04%2F10%2F2027&t-end=04%2F12%2F2027&fromDateDefaultFormat=04%2F10%2F2027&toDateDefaultFormat=04%2F12%2F2027&fromToDate_submit=04%2F12%2F2027&fromToDate=04%2F10%2F2027&roomPoolCode=genr",
-          "title": "Access Denied",
-          "bodyLength": 230,
+          "finalUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
+          "title": "Rooms | Moxy Bordeaux",
+          "bodyLength": 4874,
           "selectors": {
-            "dateInput": false,
-            "viewRates": false,
-            "roomCards": false,
+            "dateInput": true,
+            "viewRates": true,
+            "roomCards": true,
             "rateCards": false,
             "login": false,
             "cookieConsent": false
@@ -153629,7 +153629,7 @@
         "status": "error",
         "state": "calendar-unavailable",
         "error": "opening date picker: locator.click: Timeout 15000ms exceeded.",
-        "capturedAt": "2026-11-28T03:22:17.045Z",
+        "capturedAt": "2026-11-28T22:19:11.181Z",
         "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
         "diagnostics": {
           "stage": "opening date picker",
@@ -153949,48 +153949,48 @@
     ]
   },
   "googleStatus": {
-    "capturedAt": "2026-11-28T03:22:19.759Z",
+    "capturedAt": "2026-11-28T22:19:14.391Z",
     "results": [
       {
         "id": "madrid-carlton",
-        "status": "ok",
-        "capturedAt": "2026-11-28T03:22:19.759Z",
-        "error": null,
-        "state": "ok",
-        "dateConfirmed": true,
-        "occupancyConfirmed": true
+        "status": "error",
+        "capturedAt": "2026-11-28T22:19:14.391Z",
+        "error": "page.waitForFunction: Timeout 30000ms exceeded.",
+        "state": "hotel-result",
+        "dateConfirmed": false,
+        "occupancyConfirmed": false
       },
       {
         "id": "bilbao-ercilla",
-        "status": "ok",
-        "capturedAt": "2026-11-28T03:22:19.759Z",
-        "error": null,
-        "state": "ok",
-        "dateConfirmed": true,
-        "occupancyConfirmed": true
+        "status": "error",
+        "capturedAt": "2026-11-28T22:19:14.391Z",
+        "error": "page.waitForFunction: Timeout 30000ms exceeded.",
+        "state": "hotel-result",
+        "dateConfirmed": false,
+        "occupancyConfirmed": false
       },
       {
         "id": "bordeaux-moxy",
-        "status": "ok",
-        "capturedAt": "2026-11-28T03:22:19.759Z",
-        "error": null,
-        "state": "ok",
-        "dateConfirmed": true,
-        "occupancyConfirmed": true
+        "status": "error",
+        "capturedAt": "2026-11-28T22:19:14.391Z",
+        "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByText('Moxy Bordeaux', { exact: true }).first() to be visible\n",
+        "state": "empty",
+        "dateConfirmed": false,
+        "occupancyConfirmed": false
       },
       {
         "id": "barcelona-four-points",
-        "status": "ok",
-        "capturedAt": "2026-11-28T03:22:19.759Z",
-        "error": null,
-        "state": "ok",
-        "dateConfirmed": true,
-        "occupancyConfirmed": true
+        "status": "error",
+        "capturedAt": "2026-11-28T22:19:14.391Z",
+        "error": "page.waitForFunction: Timeout 30000ms exceeded.",
+        "state": "hotel-result",
+        "dateConfirmed": false,
+        "occupancyConfirmed": false
       }
     ]
   },
   "otaStatus": {
-    "capturedAt": "2026-11-28T03:22:19.758Z",
+    "capturedAt": "2026-11-28T22:19:14.390Z",
     "results": [
       {
         "id": "madrid-carlton",
@@ -154103,7 +154103,7 @@
             }
           }
         ],
-        "state": "attempted"
+        "state": "google-unavailable"
       },
       {
         "id": "bilbao-ercilla",
@@ -154132,7 +154132,7 @@
             "sourceOrigin": "https://www.expedia.com"
           }
         ],
-        "state": "attempted"
+        "state": "google-unavailable"
       },
       {
         "id": "bordeaux-moxy",
@@ -154222,7 +154222,7 @@
             "sourceOrigin": "https://www.expedia.com"
           }
         ],
-        "state": "attempted"
+        "state": "google-unavailable"
       },
       {
         "id": "barcelona-four-points",
@@ -154252,7 +154252,7 @@
             "sourceOrigin": "https://www.expedia.com"
           }
         ],
-        "state": "attempted"
+        "state": "google-unavailable"
       }
     ]
   }
