@@ -1,10 +1,10 @@
 {
-  "capturedAt": "2026-11-28T22:19:14.391Z",
+  "capturedAt": "2026-11-29T02:08:53.686Z",
   "results": [
     {
       "id": "madrid-carlton",
       "status": "error",
-      "capturedAt": "2026-11-28T22:19:14.391Z",
+      "capturedAt": "2026-11-29T02:08:53.686Z",
       "error": "page.waitForFunction: Timeout 30000ms exceeded.",
       "state": "hotel-result",
       "dateConfirmed": false,
@@ -12,26 +12,26 @@
     },
     {
       "id": "bilbao-ercilla",
-      "status": "error",
-      "capturedAt": "2026-11-28T22:19:14.391Z",
-      "error": "page.waitForFunction: Timeout 30000ms exceeded.",
-      "state": "hotel-result",
-      "dateConfirmed": false,
-      "occupancyConfirmed": false
+      "status": "ok",
+      "capturedAt": "2026-11-29T02:08:53.686Z",
+      "error": null,
+      "state": "ok",
+      "dateConfirmed": true,
+      "occupancyConfirmed": true
     },
     {
       "id": "bordeaux-moxy",
-      "status": "error",
-      "capturedAt": "2026-11-28T22:19:14.391Z",
-      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByText('Moxy Bordeaux', { exact: true }).first() to be visible\n",
-      "state": "empty",
-      "dateConfirmed": false,
-      "occupancyConfirmed": false
+      "status": "ok",
+      "capturedAt": "2026-11-29T02:08:53.686Z",
+      "error": null,
+      "state": "ok",
+      "dateConfirmed": true,
+      "occupancyConfirmed": true
     },
     {
       "id": "barcelona-four-points",
       "status": "error",
-      "capturedAt": "2026-11-28T22:19:14.391Z",
+      "capturedAt": "2026-11-29T02:08:53.686Z",
       "error": "page.waitForFunction: Timeout 30000ms exceeded.",
       "state": "hotel-result",
       "dateConfirmed": false,
