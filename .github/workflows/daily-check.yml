@@ -17,6 +17,7 @@ on:
       - "src/**"
       - "test/**"
       - "site/index.html"
+      - "site/goseong/**"
       - "site/card-guide.html"
       - "site/trip.html"
       - "site/trip_osaka.html"

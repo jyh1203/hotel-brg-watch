@@ -1,0 +1,10 @@
+# GOOSEONG WINTER TRIP 2026
+React + Vite + Tailwind, static Pages deployment at `/goseong/`. Build: `cd goseong-app && npm ci && npm run build`. Tests: `node goseong-app/test.mjs` (requires repository Playwright dependency).
+
+All persistent data is local to this browser under goseong26-* keys. No credentials, account identifiers, booking references or paid services. Backup JSON downloads are local. Private travel input must never be committed.
+
+Sources verified/search attempted 2026-12-01: Sono official https://www.sonohotelsresorts.com/renebleu_sb ; GoSeong tourism; Naver Place search cards and recent blog snippets (primary menu data, secondary hours flagged). Weather Open-Meteo model, not KMA. Conflicting and unverified fields explicitly labeled. Restaurant hours/2-person set prices, Sunday operating status and walking distance require direct confirmation. No invented road distances or straight-line driving estimates.
+
+Photo: Treeinkr, File:Goseong Hwajinpo Beach 20260418 (04).jpg, Wikimedia Commons, CC BY-SA 4.0. Hero crop is a framing adaptation, with credit and source linked on page. Not a Songjiho/hotel image. Other venue photos are linked externally pending redistribution license confirmation.
+
+Known limitations: external map links replace embedded numbered real map; no verified navigation distances; no restaurant/room photo redistribution; live charging status unknown; weather requires Internet; localStorage not cross-device or guaranteed offline. These must not be described as verified complete. Accommodation budget is estimated until user edits it; actual lodging expense is entered separately to avoid falsely counting estimates as paid.
