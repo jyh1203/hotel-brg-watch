@@ -14,3 +14,6 @@ Removed outbound charging. Corrected return charger to Goseong Ocean2You, main p
 
 ## Live Kakao activation verified 2026-12-04
 User supplied JavaScript platform key and confirmed domain registration. Published SDK activation and tested the production page: actual map images, six markers per day, day switching, marker-click detail for Ocean2You, mobile overflow and zero page exceptions passed. Existing travel smoke suite passed against production. Browser SDK key is intentionally a public client identifier; domain restriction is the control. Build value retained in ignored `.env.local` for future rebuilds; REST/admin secrets never used.
+
+## Museum moved to day 2 (user approved)
+Day 1 museum removed, hotel check-in 15:30, rest 16:00. Day 2 village removed, museum 12:00, Geojin lunch 13:15, Ocean2You charging 14:45, cafe 15:35, return departure 16:15, provisional home ETA 20:30. Budget unchanged 283400. Visit migration transfers museum completion to day2 and does not apply removed village completion to museum; expenses untouched. Map derives stops from days automatically. Travel smoke passed for 19 anchors.
