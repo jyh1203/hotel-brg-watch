@@ -7,3 +7,6 @@ marriott-auth*.json
 *.log
 
 goseong-app/node_modules/
+
+# Local browser SDK build configuration
+goseong-app/.env.local

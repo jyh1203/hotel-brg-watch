@@ -11,3 +11,6 @@ Day 1 10:30 optional charging, day 2 12:10 lunch → 13:40 Cafe Neorae → 14:50
 
 ## User correction: Goseong charging only
 Removed outbound charging. Corrected return charger to Goseong Ocean2You, main parking entrance left; resort official EV page confirms Tesla rapid 8 units. Day 2 order: lunch → 13:40 Ocean2You → 14:30 Cafe Neorae → 15:20 return. 20 schedule anchors. Kakao SDK implementation and 11 source-linked venue coordinates prepared, but no JavaScript platform key exists in current configuration (existing Kakao REST key is not usable for SDK). No embedded map success claimed; fallback, day picker and external coordinate links available. Actual SDK tiles/markers must be verified after JS key and domain registration. Budget remains 283400. Travel smoke passed.
+
+## Live Kakao activation verified 2026-12-04
+User supplied JavaScript platform key and confirmed domain registration. Published SDK activation and tested the production page: actual map images, six markers per day, day switching, marker-click detail for Ocean2You, mobile overflow and zero page exceptions passed. Existing travel smoke suite passed against production. Browser SDK key is intentionally a public client identifier; domain restriction is the control. Build value retained in ignored `.env.local` for future rebuilds; REST/admin secrets never used.
