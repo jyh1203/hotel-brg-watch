@@ -1,14 +1,14 @@
 import {chromium} from '/home/jyh1203/.openclaw/workspace/hotel-brg-watch/node_modules/playwright/index.mjs';
 import assert from 'node:assert/strict';
 import {initialBudget,days,places} from './data.js';
-assert.equal(initialBudget.reduce((s,x)=>s+x[2],0),360000);assert.equal(days.flat().length,19);assert.equal(days[1][0][0],'07:15');assert.equal(places.dinner.phone,'033-631-3863');
+assert.equal(initialBudget.reduce((s,x)=>s+x[2],0),268400);assert.equal(days.flat().length,19);assert.equal(days[1][0][0],'07:15');assert(!days.flat().some(x=>x[3]==='breakfast'));assert(days[0].some(x=>x[3]==='museum'));assert(!initialBudget.some(x=>['호텔 조식','토요일 아침'].includes(x[0])));assert.equal(places.dinner.phone,'033-631-3863');
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:390,height:844}});let errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto(process.env.TEST_URL||'http://127.0.0.1:8767/goseong/');await page.getByRole('heading',{name:'우리 둘의 겨울 고성 여행'}).waitFor();
 const nav=x=>page.getByRole('navigation').getByRole('button',{name:x,exact:true}).click();
 for(const t of ['홈','일정','지도','맛집','여행관리']){await nav(t);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'overflow '+t)}
 await nav('일정');await page.getByRole('button',{name:'DAY 2'}).click();await page.getByRole('heading',{name:'객실 일출 준비'}).waitFor();await page.getByRole('button',{name:'객실 일출 준비 방문 완료'}).click();await page.reload();await nav('일정');await page.getByRole('button',{name:'DAY 2'}).click();assert.equal(await page.getByRole('button',{name:'객실 일출 준비 방문 완료'}).getAttribute('aria-pressed'),'true');
 await nav('여행관리');await page.getByLabel('지출 내용',{exact:true}).fill('테스트 커피');await page.getByLabel('결제 금액',{exact:true}).fill('20000');await page.getByRole('button',{name:'추가',exact:true}).click();assert.equal(await page.getByTestId('actual').innerText(),'20,000원');await page.reload();await nav('여행관리');assert.equal(await page.getByTestId('actual').innerText(),'20,000원');
-await page.locator('summary').filter({hasText:'예상 경비 수정'}).click();await page.getByLabel('숙박비',{exact:true}).fill('200000');await page.getByLabel('조식 포함',{exact:true}).selectOption('포함');assert.equal(await page.getByTestId('expected').innerText(),'474,000원');
+await page.locator('summary').filter({hasText:'예상 경비 수정'}).click();await page.getByLabel('숙박비',{exact:true}).fill('200000');assert.equal(await page.getByTestId('expected').innerText(),'468,400원');
 await page.getByRole('checkbox').first().check();await page.getByLabel('체크 항목 추가').fill('테스트 방한모자');await page.locator('.add-check button').click();await page.reload();await nav('여행관리');assert(await page.getByRole('checkbox').first().isChecked());await page.getByText('테스트 방한모자',{exact:true}).waitFor();
 await page.getByRole('button',{name:'테스트 커피 삭제',exact:true}).click();assert.equal(await page.getByTestId('actual').innerText(),'0원');
 await nav('맛집');await page.getByLabel('맛집 검색').fill('아야트');assert.equal(await page.locator('article').count(),1);assert(await page.locator('a[href^="tel:"]').count()>0);assert(await page.locator('a[href^="https://map.naver.com"]').count()>0);assert(await page.locator('a[href^="https://map.kakao.com"]').count()>0);
