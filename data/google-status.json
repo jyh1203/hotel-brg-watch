@@ -1,10 +1,10 @@
 {
-  "capturedAt": "2026-12-04T10:45:40.398Z",
+  "capturedAt": "2026-12-04T22:42:56.795Z",
   "results": [
     {
       "id": "madrid-carlton",
       "status": "ok",
-      "capturedAt": "2026-12-04T10:45:40.398Z",
+      "capturedAt": "2026-12-04T22:42:56.795Z",
       "error": null,
       "state": "ok",
       "dateConfirmed": true,
@@ -12,17 +12,17 @@
     },
     {
       "id": "bilbao-ercilla",
-      "status": "error",
-      "capturedAt": "2026-12-04T10:45:40.398Z",
-      "error": "page.waitForFunction: Timeout 30000ms exceeded.",
-      "state": "hotel-result",
-      "dateConfirmed": false,
-      "occupancyConfirmed": false
+      "status": "ok",
+      "capturedAt": "2026-12-04T22:42:56.795Z",
+      "error": null,
+      "state": "ok",
+      "dateConfirmed": true,
+      "occupancyConfirmed": true
     },
     {
       "id": "bordeaux-moxy",
       "status": "ok",
-      "capturedAt": "2026-12-04T10:45:40.398Z",
+      "capturedAt": "2026-12-04T22:42:56.795Z",
       "error": null,
       "state": "ok",
       "dateConfirmed": true,
@@ -30,12 +30,12 @@
     },
     {
       "id": "barcelona-four-points",
-      "status": "error",
-      "capturedAt": "2026-12-04T10:45:40.398Z",
-      "error": "page.waitForFunction: Timeout 30000ms exceeded.",
-      "state": "hotel-result",
-      "dateConfirmed": false,
-      "occupancyConfirmed": false
+      "status": "ok",
+      "capturedAt": "2026-12-04T22:42:56.795Z",
+      "error": null,
+      "state": "ok",
+      "dateConfirmed": true,
+      "occupancyConfirmed": true
     }
   ]
 }
