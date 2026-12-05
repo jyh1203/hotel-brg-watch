@@ -1,56 +1,90 @@
 {
-  "capturedAt": "2026-12-05T03:00:10.650Z",
+  "capturedAt": "2026-12-05T11:28:47.361Z",
   "results": [
     {
       "id": "madrid-carlton",
-      "status": "blocked",
-      "state": "blocked",
-      "error": "confirming specific dates: 요금 전환 상태: blocked",
-      "capturedAt": "2026-12-05T02:58:46.748Z",
-      "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/",
-      "diagnostics": {
-        "stage": "confirming specific dates",
-        "responseStatus": null,
-        "finalUrl": "https://www.marriott.com/reservation/availabilitySearch.mi?destinationAddress.country=&lengthOfStay=4&fromDate=04%2F03%2F2027&toDate=04%2F07%2F2027&numberOfRooms=1&numberOfAdults=2&guestCountBox=2+Adults+Per+Room&childrenCountBox=0+Children+Per+Room&roomCountBox=1+Rooms&childrenCount=0&childrenAges=&clusterCode=none&corporateCode=&groupCode=&isHwsGroupSearch=true&propertyCode=MADCA&useRewardsPoints=false&flexibleDateSearch=false&t-start=04%2F03%2F2027&t-end=04%2F07%2F2027&fromDateDefaultFormat=04%2F03%2F2027&toDateDefaultFormat=04%2F07%2F2027&fromToDate_submit=04%2F07%2F2027&fromToDate=04%2F03%2F2027&roomPoolCode=doub",
-        "title": "Access Denied",
-        "bodyLength": 230,
-        "selectors": {
-          "dateInput": false,
-          "viewRates": false,
-          "roomCards": false,
-          "rateCards": false,
-          "login": false,
-          "cookieConsent": false
-        },
-        "browser": {
-          "platform": "linux-x64",
-          "headless": false,
-          "channel": null,
-          "executable": "/home/runner/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
-          "persistent": false,
-          "browserVersion": "151.0.7922.34",
-          "authMethod": "none"
-        }
-      },
       "verification": {
         "schemaVersion": 1,
         "scope": "[\"madrid-carlton\",\"2027-04-03\",\"2027-04-07\",2,0,1,\"EUR\",\"Standard King Room / Guest Room / 1 King\",733.6,\"2027-04-02 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-04T01:02:26.981Z",
+        "capturedAt": "2026-12-05T11:22:30.219Z",
         "official": {
           "provider": "Marriott",
           "scope": "[\"madrid-carlton\",\"2027-04-03\",\"2027-04-07\",2,0,1,\"EUR\",\"Standard King Room / Guest Room / 1 King\",733.6,\"2027-04-02 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-04T01:02:06.985Z",
+          "capturedAt": "2026-12-05T11:21:47.113Z",
           "status": "pending",
-          "state": "calendar-unavailable",
-          "facts": {},
-          "evidence": {},
-          "rate": null
+          "state": "detailed-policy-observed",
+          "facts": {
+            "hotelId": "madrid-carlton",
+            "search": {
+              "checkIn": "2027-04-03",
+              "checkOut": "2027-04-07",
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "roomIdentity": null,
+            "lowerRefundableDisplayAmounts": [
+              666,
+              702
+            ],
+            "lowestPublicRateVerified": false,
+            "availabilityVerified": false,
+            "cancellation": {
+              "freeUntil": "2027-04-02T21:59:00.000Z",
+              "penalty": {
+                "kind": "fixed-amount",
+                "amount": 199.1,
+                "currency": "EUR",
+                "taxesIncluded": null
+              },
+              "evidence": "Rate Details Member Rate Flexible Additional Information Commissionable Rate Holding Your Reservation We will need a credit card number to reserve your room. Cancelling Your Reservation You may cancel your reservation for no charge before 11:59 PM local hotel time on April 2, 2027 (1 day[s] before arrival). Please note that we will assess a fee of 199.10 EUR if you must cancel after this deadline. If you have made a prepayment, we will retain all or part of your prepayment. If not, we will charge your credit card. When You Check-in Please be prepared to show proof of eligibility for your rate (such as a membership card, corporate or government identification card, or proof of your age). Modifying Your Reservation Please be prepared to show proof of eligibility for your rate (such as a membership card, corporate or government identification card, or proof of your age).",
+              "verified": true
+            },
+            "payment": null,
+            "inclusions": null,
+            "price": null
+          },
+          "evidence": {
+            "rateCard": "ALMOST SOLD OUT\nStandard 2 Twins Room, Guest room, 2 Twin\nRoom Details\nRates from\n166EUR Avg / Night\n666 Total Per Room\nHide Rates\n\nSave on this and every stay by joining Marriott Bonvoy at checkout. Membership is free.\n\nMember Rate Stay Longer on Us\nMOST POPULAR\n\nSave even more when you stay longer\n\nFree cancellation before or on Apr 02, 2027\nMember Rate\n166EUR Avg / Night\n666 Total Per Room\nSelect\nFlexible Rate\n\nFree cancellation before or on Apr 02, 2027\nMember Rate\n190EUR Avg / Night\n760 Total Per Room\nSelect\nNon-Member Rate\n195EUR Avg / Night\n780 Total Per Room\nSelect\nMember Rate Stay Longer on Us\n\nIncludes breakfast\n\nFree cancellation before or on Apr 02, 2027\nMember Rate\n191EUR Avg / Night\n766 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable\n\nPrepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMember Rate\n170EUR Avg / Night\n682 Total Per Room\nSelect\nNon-Member Rate\n175EUR Avg / Night\n702 Total Per Room\nSelect\nStay Longer on Us\n\nSave 10% or more as you stay longer\n\nFree cancellation before or on Apr 02, 2027\nPackage Rate\n175EUR Avg / Night\n702 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable\n\nIncludes breakfast, prepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMember Rate\n196EUR Avg / Night\n785 Total Per Room\nSelect\nNon-Member Rate\n201EUR Avg / Night\n806 Total Per Room\nSelect\nStay Longer On Us\n\nSave 10% or more as you stay longer, includes breakfast\n\nFree cancellation before or on Apr 02, 2027\nPackage Rate\n201EUR Avg / Night\n806 Total Per Room\nSelect\nStay in the City Offer\n\nBuffet breakfast\n\nFree cancellation before or on Apr 02, 2027\nPackage Rate\n201EUR Avg / Night\n806 Total Per Room\nSelect\nMember Rate Stay for Breakfast\n\nBuffet breakfast\n\nFree cancellation before or on Apr 02, 2027\nPackage Rate\n217EUR Avg / Night\n871 Total Per Room\nSelect\nRoom and Breakfast rate\n\nIncludes breakfast\n\nFree cancellation before or on Apr 02, 2027\nPackage Rate\n224EUR Avg / Night\n896 Total Per Room\nSelect",
+            "selectedDates": {
+              "checkIn": "2027-04-03",
+              "checkOut": "2027-04-07"
+            },
+            "selectedGuests": {
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "policyText": "Rate Details Member Rate Flexible Additional Information Commissionable Rate Holding Your Reservation We will need a credit card number to reserve your room. Cancelling Your Reservation You may cancel your reservation for no charge before 11:59 PM local hotel time on April 2, 2027 (1 day[s] before arrival). Please note that we will assess a fee of 199.10 EUR if you must cancel after this deadline. If you have made a prepayment, we will retain all or part of your prepayment. If not, we will charge your credit card. When You Check-in Please be prepared to show proof of eligibility for your rate (such as a membership card, corporate or government identification card, or proof of your age). Modifying Your Reservation Please be prepared to show proof of eligibility for your rate (such as a membership card, corporate or government identification card, or proof of your age).",
+            "policyRequests": [
+              {
+                "path": "/mi/query/PhoenixBookDTTGetRateDetails",
+                "status": 200
+              }
+            ],
+            "quoteState": "quote-details-unavailable"
+          },
+          "rate": {
+            "status": "ok",
+            "room": "Standard 2 Twins Room, Guest room, 2 Twin",
+            "rateName": "Member Flexible Rate",
+            "currency": "EUR",
+            "totalAmount": 760,
+            "amountBasis": "unknown",
+            "prepaid": false,
+            "checkIn": "2027-04-03",
+            "checkOut": "2027-04-07",
+            "adults": 2,
+            "capturedAt": "2026-12-05T11:22:06.819Z",
+            "freeCancellation": true,
+            "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/"
+          }
         },
         "offers": [
           {
             "provider": "Hotels.com",
             "scope": "[\"madrid-carlton\",\"2027-04-03\",\"2027-04-07\",2,0,1,\"EUR\",\"Standard King Room / Guest Room / 1 King\",733.6,\"2027-04-02 23:59 (호텔 현지시간)\"]",
-            "capturedAt": "2026-12-04T01:02:26.909Z",
+            "capturedAt": "2026-12-05T11:22:30.152Z",
             "status": "error",
             "state": "cancellation-policy-timeout",
             "facts": {
@@ -83,7 +117,7 @@
                 "checkIn": "2027-04-03",
                 "checkOut": "2027-04-07"
               },
-              "roomText": "숙박 업그레이드하기\nStandard Plus Room, 1 King Bed 사진 모두 보기\n객실\n5\nStandard Plus Room, 1 King Bed\n10.0\n10.0점 만점 중 10점\n최고예요\n이용 후기 5개\n(이용 후기 5개)\n21㎡\n침실 1개\n2명\n킹사이즈침대 1개\n무료 WiFi\n자세히 보기\nStandard Plus Room, 1 King Bed 자세히 보기\n취소 정책\n전액 환불 가능\n4월 2일(금) 전까지\n4월 2일 전 전액 환불 가능\n+ €0\n4월 2일 전 전액 환불 가능\n+ €21\n지금 예약하고 나중에 결제\n추가 사항\n추가 없음\n+ €0\n뷔페 아침 식사\n+ €26\n저희 사이트에서 1개 남았어요!\n€193\n현재 가격은 €193\n총 요금: €849\n세금 및 수수료 포함\n예약하기\nStandard Plus Room, 1 King Bed 예약\n아직 금액이 청구되지 않습니다."
+              "roomText": "Standard Plus Room, 1 King Bed 사진 모두 보기\n객실\n5\nStandard Plus Room, 1 King Bed\n10.0\n10.0점 만점 중 10점\n최고예요\n이용 후기 5개\n(이용 후기 5개)\n21㎡\n침실 1개\n2명\n킹사이즈침대 1개\n무료 WiFi\n자세히 보기\nStandard Plus Room, 1 King Bed 자세히 보기\n취소 정책\n전액 환불 가능\n4월 2일(금) 전까지\n4월 2일 전 전액 환불 가능\n+ €0\n4월 2일 전 전액 환불 가능\n+ €21\n지금 예약하고 나중에 결제\n추가 사항\n추가 없음\n+ €0\n뷔페 아침 식사\n+ €26\n저희 사이트에서 1개 남았어요!\n€193\n현재 가격은 €193\n총 요금: €849\n세금 및 수수료 포함\n예약하기\nStandard Plus Room, 1 King Bed 예약\n아직 금액이 청구되지 않습니다."
             }
           }
         ],
@@ -108,15 +142,15 @@
               {
                 "key": "hotel",
                 "label": "동일 호텔",
-                "state": "unknown",
-                "ok": false,
+                "state": "matched",
+                "ok": true,
                 "reason": "실제 호텔 인식 결과와 감시 호텔이 모두 같아야 함"
               },
               {
                 "key": "dates",
                 "label": "동일 날짜·인원·객실 수",
-                "state": "unknown",
-                "ok": false,
+                "state": "matched",
+                "ok": true,
                 "reason": "양쪽 화면에서 요청한 연도·일정·인원·객실 수를 직접 확인"
               },
               {
@@ -194,8 +228,6 @@
             "state": "partial",
             "mismatches": [],
             "unknown": [
-              "hotel",
-              "dates",
               "room",
               "inclusions",
               "cancellation",
@@ -212,47 +244,27 @@
             }
           }
         ]
+      },
+      "status": "ok",
+      "state": "ok",
+      "error": null,
+      "capturedAt": "2026-12-05T11:22:06.819Z",
+      "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/",
+      "diagnostics": {
+        "finalUrl": null,
+        "browser": null
       }
     },
     {
       "id": "bilbao-ercilla",
-      "status": "blocked",
-      "state": "blocked",
-      "error": "confirming specific dates: 요금 전환 상태: blocked",
-      "capturedAt": "2026-12-05T02:59:12.646Z",
-      "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
-      "diagnostics": {
-        "stage": "confirming specific dates",
-        "responseStatus": null,
-        "finalUrl": "https://www.marriott.com/reservation/availabilitySearch.mi?destinationAddress.country=&lengthOfStay=3&fromDate=04%2F07%2F2027&toDate=04%2F10%2F2027&numberOfRooms=1&numberOfAdults=2&guestCountBox=2+Adults+Per+Room&childrenCountBox=0+Children+Per+Room&roomCountBox=1+Rooms&childrenCount=0&childrenAges=&clusterCode=none&corporateCode=&groupCode=&isHwsGroupSearch=true&propertyCode=BIOAK&useRewardsPoints=false&flexibleDateSearch=false&t-start=04%2F07%2F2027&t-end=04%2F10%2F2027&fromDateDefaultFormat=04%2F07%2F2027&toDateDefaultFormat=04%2F10%2F2027&fromToDate_submit=04%2F10%2F2027&fromToDate=04%2F07%2F2027&roomPoolCode=genr",
-        "title": "Access Denied",
-        "bodyLength": 230,
-        "selectors": {
-          "dateInput": false,
-          "viewRates": false,
-          "roomCards": false,
-          "rateCards": false,
-          "login": false,
-          "cookieConsent": false
-        },
-        "browser": {
-          "platform": "linux-x64",
-          "headless": false,
-          "channel": null,
-          "executable": "/home/runner/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
-          "persistent": false,
-          "browserVersion": "151.0.7922.34",
-          "authMethod": "none"
-        }
-      },
       "verification": {
         "schemaVersion": 1,
         "scope": "[\"bilbao-ercilla\",\"2027-04-07\",\"2027-04-10\",2,0,1,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",473,\"2027-04-06 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-04T01:04:54.039Z",
+        "capturedAt": "2026-12-05T11:24:34.431Z",
         "official": {
           "provider": "Marriott",
           "scope": "[\"bilbao-ercilla\",\"2027-04-07\",\"2027-04-10\",2,0,1,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",473,\"2027-04-06 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-04T01:04:08.191Z",
+          "capturedAt": "2026-12-05T11:23:51.995Z",
           "status": "pending",
           "state": "detailed-policy-observed",
           "facts": {
@@ -314,7 +326,7 @@
             "checkIn": "2027-04-07",
             "checkOut": "2027-04-10",
             "adults": 2,
-            "capturedAt": "2026-12-04T01:04:28.995Z",
+            "capturedAt": "2026-12-05T11:24:14.453Z",
             "freeCancellation": true,
             "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/"
           }
@@ -323,7 +335,7 @@
           {
             "provider": "Hotels.com",
             "scope": "[\"bilbao-ercilla\",\"2027-04-07\",\"2027-04-10\",2,0,1,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",473,\"2027-04-06 23:59 (호텔 현지시간)\"]",
-            "capturedAt": "2026-12-04T01:04:53.846Z",
+            "capturedAt": "2026-12-05T11:24:34.154Z",
             "status": "pending",
             "state": "checkout-evidence-partial",
             "facts": {
@@ -524,47 +536,27 @@
             }
           }
         ]
+      },
+      "status": "ok",
+      "state": "ok",
+      "error": null,
+      "capturedAt": "2026-12-05T11:24:14.453Z",
+      "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
+      "diagnostics": {
+        "finalUrl": null,
+        "browser": null
       }
     },
     {
       "id": "bordeaux-moxy",
-      "status": "blocked",
-      "state": "blocked",
-      "error": "confirming specific dates: 요금 전환 상태: blocked",
-      "capturedAt": "2026-12-05T02:59:41.213Z",
-      "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
-      "diagnostics": {
-        "stage": "confirming specific dates",
-        "responseStatus": null,
-        "finalUrl": "https://www.marriott.com/reservation/availabilitySearch.mi?destinationAddress.country=&lengthOfStay=2&fromDate=04%2F10%2F2027&toDate=04%2F12%2F2027&numberOfRooms=1&numberOfAdults=2&guestCountBox=2+Adults+Per+Room&childrenCountBox=0+Children+Per+Room&roomCountBox=1+Rooms&childrenCount=0&childrenAges=&clusterCode=none&corporateCode=&groupCode=&isHwsGroupSearch=true&propertyCode=BODOX&useRewardsPoints=false&flexibleDateSearch=false&t-start=04%2F10%2F2027&t-end=04%2F12%2F2027&fromDateDefaultFormat=04%2F10%2F2027&toDateDefaultFormat=04%2F12%2F2027&fromToDate_submit=04%2F12%2F2027&fromToDate=04%2F10%2F2027&roomPoolCode=genr",
-        "title": "Access Denied",
-        "bodyLength": 230,
-        "selectors": {
-          "dateInput": false,
-          "viewRates": false,
-          "roomCards": false,
-          "rateCards": false,
-          "login": false,
-          "cookieConsent": false
-        },
-        "browser": {
-          "platform": "linux-x64",
-          "headless": false,
-          "channel": null,
-          "executable": "/home/runner/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
-          "persistent": false,
-          "browserVersion": "151.0.7922.34",
-          "authMethod": "none"
-        }
-      },
       "verification": {
         "schemaVersion": 1,
         "scope": "[\"bordeaux-moxy\",\"2027-04-10\",\"2027-04-12\",2,0,1,\"EUR\",\"Moxy Sleeper / Guest Room / 1 Queen\",278.8,\"2027-04-09 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-04T01:07:00.756Z",
+        "capturedAt": "2026-12-05T11:26:40.435Z",
         "official": {
           "provider": "Marriott",
           "scope": "[\"bordeaux-moxy\",\"2027-04-10\",\"2027-04-12\",2,0,1,\"EUR\",\"Moxy Sleeper / Guest Room / 1 Queen\",278.8,\"2027-04-09 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-04T01:06:16.790Z",
+          "capturedAt": "2026-12-05T11:25:58.280Z",
           "status": "pending",
           "state": "detailed-policy-observed",
           "facts": {
@@ -596,7 +588,7 @@
             "price": null
           },
           "evidence": {
-            "rateCard": "Moxy Sleeper, Guest room, 1 Queen\nRoom Details\nRates from\n97EUR Avg / Night\n194 Total Per Room\nHide Rates\n\nSave on this and every stay by joining Marriott Bonvoy at checkout. Membership is free.\n\nFlexible Rate\nMOST POPULAR\n\nFree cancellation before or on Apr 09, 2027\nMember Rate\n134EUR Avg / Night\n269 Total Per Room\nSelect\nNon-Member Rate\n139EUR Avg / Night\n278 Total Per Room\nSelect\nBlack Friday Special Offer\n\nPrepay in full, non-refundable if cancelled less than 7 days before arrival\n\nPackage Rate\n97EUR Avg / Night\n194 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable\n\nPrepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMember Rate\n114EUR Avg / Night\n229 Total Per Room\nSelect\nNon-Member Rate\n118EUR Avg / Night\n237 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable with Breakfast\n\nIncludes breakfast for 2 guests daily at hotel restaurant, prepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMember Rate\n140EUR Avg / Night\n281 Total Per Room\nSelect\nNon-Member Rate\n145EUR Avg / Night\n291 Total Per Room\nSelect\nStay for Breakfast Rate\n\nIncludes breakfast\n\nMember Rate\n163EUR Avg / Night\n326 Total Per Room\nSelect\nNon-Member Rate\n169EUR Avg / Night\n338 Total Per Room\nSelect",
+            "rateCard": "Moxy Sleeper, Guest room, 1 Queen\nRoom Details\nRates from\n114EUR Avg / Night\n229 Total Per Room\nHide Rates\n\nSave on this and every stay by joining Marriott Bonvoy at checkout. Membership is free.\n\nFlexible Rate\nMOST POPULAR\n\nFree cancellation before or on Apr 09, 2027\nMember Rate\n134EUR Avg / Night\n269 Total Per Room\nSelect\nNon-Member Rate\n139EUR Avg / Night\n278 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable\n\nPrepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMember Rate\n114EUR Avg / Night\n229 Total Per Room\nSelect\nNon-Member Rate\n118EUR Avg / Night\n237 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable with Breakfast\n\nIncludes breakfast for 2 guests daily at hotel restaurant, prepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMember Rate\n140EUR Avg / Night\n281 Total Per Room\nSelect\nNon-Member Rate\n145EUR Avg / Night\n291 Total Per Room\nSelect\nStay for Breakfast Rate\n\nIncludes breakfast\n\nMember Rate\n163EUR Avg / Night\n326 Total Per Room\nSelect\nNon-Member Rate\n169EUR Avg / Night\n338 Total Per Room\nSelect",
             "selectedDates": {
               "checkIn": "2027-04-10",
               "checkOut": "2027-04-12"
@@ -626,7 +618,7 @@
             "checkIn": "2027-04-10",
             "checkOut": "2027-04-12",
             "adults": 2,
-            "capturedAt": "2026-12-04T01:06:36.610Z",
+            "capturedAt": "2026-12-05T11:26:17.902Z",
             "freeCancellation": true,
             "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/"
           }
@@ -635,7 +627,7 @@
           {
             "provider": "Hotels.com",
             "scope": "[\"bordeaux-moxy\",\"2027-04-10\",\"2027-04-12\",2,0,1,\"EUR\",\"Moxy Sleeper / Guest Room / 1 Queen\",278.8,\"2027-04-09 23:59 (호텔 현지시간)\"]",
-            "capturedAt": "2026-12-04T01:07:00.213Z",
+            "capturedAt": "2026-12-05T11:26:40.250Z",
             "status": "pending",
             "state": "selected-offer-observed",
             "facts": {
@@ -844,47 +836,27 @@
             }
           }
         ]
+      },
+      "status": "ok",
+      "state": "ok",
+      "error": null,
+      "capturedAt": "2026-12-05T11:26:17.902Z",
+      "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
+      "diagnostics": {
+        "finalUrl": null,
+        "browser": null
       }
     },
     {
       "id": "barcelona-four-points",
-      "status": "blocked",
-      "state": "blocked",
-      "error": "confirming specific dates: 요금 전환 상태: blocked",
-      "capturedAt": "2026-12-05T03:00:07.976Z",
-      "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
-      "diagnostics": {
-        "stage": "confirming specific dates",
-        "responseStatus": null,
-        "finalUrl": "https://www.marriott.com/reservation/availabilitySearch.mi?destinationAddress.country=&lengthOfStay=3&fromDate=04%2F13%2F2027&toDate=04%2F16%2F2027&numberOfRooms=1&numberOfAdults=2&guestCountBox=2+Adults+Per+Room&childrenCountBox=0+Children+Per+Room&roomCountBox=1+Rooms&childrenCount=0&childrenAges=&clusterCode=none&corporateCode=&groupCode=&isHwsGroupSearch=true&propertyCode=BCNFP&useRewardsPoints=false&flexibleDateSearch=false&t-start=04%2F13%2F2027&t-end=04%2F16%2F2027&fromDateDefaultFormat=04%2F13%2F2027&toDateDefaultFormat=04%2F16%2F2027&fromToDate_submit=04%2F16%2F2027&fromToDate=04%2F13%2F2027&roomPoolCode=king",
-        "title": "Access Denied",
-        "bodyLength": 230,
-        "selectors": {
-          "dateInput": false,
-          "viewRates": false,
-          "roomCards": false,
-          "rateCards": false,
-          "login": false,
-          "cookieConsent": false
-        },
-        "browser": {
-          "platform": "linux-x64",
-          "headless": false,
-          "channel": null,
-          "executable": "/home/runner/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
-          "persistent": false,
-          "browserVersion": "151.0.7922.34",
-          "authMethod": "none"
-        }
-      },
       "verification": {
         "schemaVersion": 1,
         "scope": "[\"barcelona-four-points\",\"2027-04-13\",\"2027-04-16\",2,0,1,\"EUR\",\"Classic Room / 1 King Bed\",665.94,\"2027-04-11 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-04T01:09:08.659Z",
+        "capturedAt": "2026-12-05T11:28:44.782Z",
         "official": {
           "provider": "Marriott",
           "scope": "[\"barcelona-four-points\",\"2027-04-13\",\"2027-04-16\",2,0,1,\"EUR\",\"Classic Room / 1 King Bed\",665.94,\"2027-04-11 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-04T01:08:28.743Z",
+          "capturedAt": "2026-12-05T11:28:04.471Z",
           "status": "pending",
           "state": "detailed-policy-observed",
           "facts": {
@@ -946,7 +918,7 @@
             "checkIn": "2027-04-13",
             "checkOut": "2027-04-16",
             "adults": 2,
-            "capturedAt": "2026-12-04T01:08:48.363Z",
+            "capturedAt": "2026-12-05T11:28:26.526Z",
             "freeCancellation": true,
             "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/"
           }
@@ -955,7 +927,7 @@
           {
             "provider": "Hotels.com",
             "scope": "[\"barcelona-four-points\",\"2027-04-13\",\"2027-04-16\",2,0,1,\"EUR\",\"Classic Room / 1 King Bed\",665.94,\"2027-04-11 23:59 (호텔 현지시간)\"]",
-            "capturedAt": "2026-12-04T01:09:08.421Z",
+            "capturedAt": "2026-12-05T11:28:44.718Z",
             "status": "pending",
             "state": "selected-offer-observed",
             "facts": {
@@ -1166,6 +1138,15 @@
             }
           }
         ]
+      },
+      "status": "ok",
+      "state": "ok",
+      "error": null,
+      "capturedAt": "2026-12-05T11:28:26.526Z",
+      "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
+      "diagnostics": {
+        "finalUrl": null,
+        "browser": null
       }
     }
   ]
