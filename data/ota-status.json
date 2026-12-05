@@ -1,16 +1,15 @@
 {
-  "capturedAt": "2026-12-04T22:42:56.785Z",
+  "capturedAt": "2026-12-05T03:00:10.652Z",
   "results": [
     {
       "id": "madrid-carlton",
       "providers": [
         {
           "provider": "Booking.com",
-          "capturedAt": "2026-12-04T22:39:00.569Z",
+          "capturedAt": "2026-12-05T02:54:40.745Z",
           "scope": "[\"2027-04-03\",\"2027-04-07\",2,\"EUR\",\"Standard King Room / Guest Room / 1 King\",\"2027-04-02 23:59 (호텔 현지시간)\"]",
-          "status": "pending",
-          "state": "matching-offer-unavailable",
-          "sourceOrigin": "https://www.booking.com",
+          "status": "error",
+          "state": "search-timeout",
           "checkoutObservation": {
             "state": "checkout-total-observed",
             "currency": "EUR",
@@ -75,7 +74,7 @@
         },
         {
           "provider": "Agoda",
-          "capturedAt": "2026-12-04T22:39:13.513Z",
+          "capturedAt": "2026-12-05T02:54:52.368Z",
           "scope": "[\"2027-04-03\",\"2027-04-07\",2,\"EUR\",\"Standard King Room / Guest Room / 1 King\",\"2027-04-02 23:59 (호텔 현지시간)\"]",
           "state": "room-or-cancellation-unverified",
           "status": "pending",
@@ -83,10 +82,11 @@
         },
         {
           "provider": "Expedia",
-          "capturedAt": "2026-12-04T22:39:26.810Z",
+          "capturedAt": "2026-12-05T02:55:04.222Z",
           "scope": "[\"2027-04-03\",\"2027-04-07\",2,\"EUR\",\"Standard King Room / Guest Room / 1 King\",\"2027-04-02 23:59 (호텔 현지시간)\"]",
+          "state": "blocked",
           "status": "error",
-          "state": "search-timeout",
+          "sourceOrigin": "https://www.expedia.com",
           "checkoutObservation": {
             "state": "checkout-total-observed",
             "currency": "EUR",
@@ -118,7 +118,7 @@
       "providers": [
         {
           "provider": "Booking.com",
-          "capturedAt": "2026-12-04T22:39:48.558Z",
+          "capturedAt": "2026-12-05T02:55:49.565Z",
           "scope": "[\"2027-04-07\",\"2027-04-10\",2,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",\"2027-04-06 23:59 (호텔 현지시간)\"]",
           "state": "hotel-unverified",
           "status": "pending",
@@ -126,17 +126,17 @@
         },
         {
           "provider": "Agoda",
-          "capturedAt": "2026-12-04T22:39:50.234Z",
+          "capturedAt": "2026-12-05T02:55:51.507Z",
           "scope": "[\"2027-04-07\",\"2027-04-10\",2,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",\"2027-04-06 23:59 (호텔 현지시간)\"]",
           "status": "pending",
           "state": "link-unavailable"
         },
         {
           "provider": "Expedia",
-          "capturedAt": "2026-12-04T22:39:50.234Z",
+          "capturedAt": "2026-12-05T02:55:51.507Z",
           "scope": "[\"2027-04-07\",\"2027-04-10\",2,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",\"2027-04-06 23:59 (호텔 현지시간)\"]",
-          "state": "hotel-unverified",
-          "status": "pending",
+          "state": "blocked",
+          "status": "error",
           "sourceOrigin": "https://www.expedia.com"
         }
       ],
@@ -230,7 +230,7 @@
           "sourceOrigin": "https://www.expedia.com"
         }
       ],
-      "state": "attempted"
+      "state": "google-unavailable"
     },
     {
       "id": "barcelona-four-points",
@@ -259,7 +259,7 @@
           "sourceOrigin": "https://www.expedia.com"
         }
       ],
-      "state": "attempted"
+      "state": "google-unavailable"
     }
   ]
 }
