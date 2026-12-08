@@ -170441,6 +170441,295 @@
           "candidateSavingsKrw": null
         }
       ]
+    },
+    {
+      "capturedAt": "2026-12-08T01:08:52.112Z",
+      "fx": {
+        "rates": {
+          "EUR": 1425.84
+        },
+        "dates": {
+          "EUR": "2026-12-07"
+        },
+        "source": "frankfurter.app",
+        "errors": {}
+      },
+      "results": [
+        {
+          "id": "madrid-carlton",
+          "hotel": "AC Hotel Carlton Madrid",
+          "status": "not-collected",
+          "error": "공식가만 갱신한 실행입니다. Google은 최근 수집 시각을 참고하세요.",
+          "marriott": {
+            "status": "ok",
+            "room": "Standard 2 Twins Room, Guest room, 2 Twin",
+            "rateName": "Member Flexible Rate",
+            "cancellation": "Free cancellation before or on Apr 02, 2027",
+            "freeCancellation": true,
+            "nightlyAmount": 190,
+            "currency": "EUR",
+            "totalAmount": 760,
+            "taxesIncluded": null,
+            "amountBasis": "unknown",
+            "prepaid": false,
+            "preTaxVerified": false,
+            "collectionMethod": "official-booking-form",
+            "roomPoolCode": "dbdb",
+            "checkIn": "2027-04-03",
+            "checkOut": "2027-04-07",
+            "adults": 2,
+            "comparable": false,
+            "capturedAt": "2026-12-08T01:02:28.381Z",
+            "totalKrw": 1083638,
+            "browser": {
+              "platform": "linux-x64",
+              "headless": false,
+              "channel": "external-chrome-cdp",
+              "executable": null,
+              "persistent": true,
+              "authMethod": "cdp-profile",
+              "userDataDir": null,
+              "browserVersion": "158.0.8127.108"
+            },
+            "networkMetadata": [
+              {
+                "method": "POST",
+                "resourceType": "xhr",
+                "status": 200,
+                "url": "https://www.marriott.com/mi/phoenix-reservation/v1/fetchHotelHeaderCustomerData"
+              },
+              {
+                "method": "POST",
+                "resourceType": "fetch",
+                "status": 200,
+                "url": "https://www.marriott.com/mi/query/PhoenixBookDTTGetRateDetails"
+              },
+              {
+                "method": "GET",
+                "resourceType": "document",
+                "status": 307,
+                "url": "https://www.marriott.com/reservation/reviewDetails.mi"
+              },
+              {
+                "method": "GET",
+                "resourceType": "document",
+                "status": 200,
+                "url": "https://www.marriott.com/reservation/reviewguestinformation.mi"
+              }
+            ],
+            "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/",
+            "officialUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/",
+            "note": "공식 동일 객실·일정·인원의 표시가 확인. 세금·수수료 제외 근거와 상세 조건은 정밀 검증 결과를 확인하세요."
+          }
+        },
+        {
+          "id": "bilbao-ercilla",
+          "hotel": "Hotel Ercilla de Bilbao, Autograph Collection",
+          "status": "not-collected",
+          "error": "공식가만 갱신한 실행입니다. Google은 최근 수집 시각을 참고하세요.",
+          "marriott": {
+            "status": "ok",
+            "room": "Stylish, Guest room, 1 Double",
+            "rateName": "Member Flexible Rate",
+            "cancellation": "Free cancellation before or on Apr 06, 2027",
+            "freeCancellation": true,
+            "nightlyAmount": 173,
+            "currency": "EUR",
+            "totalAmount": 520,
+            "taxesIncluded": null,
+            "amountBasis": "unknown",
+            "prepaid": false,
+            "preTaxVerified": false,
+            "collectionMethod": "official-booking-form",
+            "roomPoolCode": "genr",
+            "checkIn": "2027-04-07",
+            "checkOut": "2027-04-10",
+            "adults": 2,
+            "comparable": false,
+            "capturedAt": "2026-12-08T01:04:30.356Z",
+            "totalKrw": 741437,
+            "browser": {
+              "platform": "linux-x64",
+              "headless": false,
+              "channel": "external-chrome-cdp",
+              "executable": null,
+              "persistent": true,
+              "authMethod": "cdp-profile",
+              "userDataDir": null,
+              "browserVersion": "158.0.8127.108"
+            },
+            "networkMetadata": [
+              {
+                "method": "POST",
+                "resourceType": "xhr",
+                "status": 200,
+                "url": "https://www.marriott.com/mi/phoenix-reservation/v1/fetchHotelHeaderCustomerData"
+              },
+              {
+                "method": "POST",
+                "resourceType": "fetch",
+                "status": 200,
+                "url": "https://www.marriott.com/mi/query/PhoenixBookDTTGetRateDetails"
+              },
+              {
+                "method": "GET",
+                "resourceType": "document",
+                "status": 307,
+                "url": "https://www.marriott.com/reservation/reviewDetails.mi"
+              },
+              {
+                "method": "GET",
+                "resourceType": "document",
+                "status": 200,
+                "url": "https://www.marriott.com/reservation/reviewguestinformation.mi"
+              }
+            ],
+            "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
+            "officialUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
+            "note": "공식 동일 객실·일정·인원의 표시가 확인. 세금·수수료 제외 근거와 상세 조건은 정밀 검증 결과를 확인하세요."
+          }
+        },
+        {
+          "id": "bordeaux-moxy",
+          "hotel": "Moxy Bordeaux",
+          "status": "not-collected",
+          "error": "공식가만 갱신한 실행입니다. Google은 최근 수집 시각을 참고하세요.",
+          "marriott": {
+            "status": "ok",
+            "room": "Moxy Sleeper, Guest room, 1 Queen",
+            "rateName": "Member Flexible Rate",
+            "cancellation": "Free cancellation before or on Apr 09, 2027",
+            "freeCancellation": true,
+            "nightlyAmount": 134,
+            "currency": "EUR",
+            "totalAmount": 269,
+            "taxesIncluded": null,
+            "amountBasis": "unknown",
+            "prepaid": false,
+            "preTaxVerified": false,
+            "collectionMethod": "official-booking-form",
+            "roomPoolCode": "genr",
+            "checkIn": "2027-04-10",
+            "checkOut": "2027-04-12",
+            "adults": 2,
+            "comparable": false,
+            "capturedAt": "2026-12-08T01:06:28.622Z",
+            "totalKrw": 383551,
+            "browser": {
+              "platform": "linux-x64",
+              "headless": false,
+              "channel": "external-chrome-cdp",
+              "executable": null,
+              "persistent": true,
+              "authMethod": "cdp-profile",
+              "userDataDir": null,
+              "browserVersion": "158.0.8127.108"
+            },
+            "networkMetadata": [
+              {
+                "method": "POST",
+                "resourceType": "xhr",
+                "status": 200,
+                "url": "https://www.marriott.com/mi/phoenix-reservation/v1/fetchHotelHeaderCustomerData"
+              },
+              {
+                "method": "POST",
+                "resourceType": "fetch",
+                "status": 200,
+                "url": "https://www.marriott.com/mi/query/PhoenixBookDTTGetRateDetails"
+              },
+              {
+                "method": "GET",
+                "resourceType": "document",
+                "status": 307,
+                "url": "https://www.marriott.com/reservation/reviewDetails.mi"
+              },
+              {
+                "method": "GET",
+                "resourceType": "document",
+                "status": 200,
+                "url": "https://www.marriott.com/reservation/reviewguestinformation.mi"
+              }
+            ],
+            "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
+            "officialUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
+            "note": "공식 동일 객실·일정·인원의 표시가 확인. 세금·수수료 제외 근거와 상세 조건은 정밀 검증 결과를 확인하세요."
+          }
+        },
+        {
+          "id": "barcelona-four-points",
+          "hotel": "Four Points by Sheraton Barcelona Diagonal",
+          "status": "not-collected",
+          "error": "공식가만 갱신한 실행입니다. Google은 최근 수집 시각을 참고하세요.",
+          "marriott": {
+            "status": "ok",
+            "room": "Classic, Guest room, 1 King Super",
+            "rateName": "Member Flexible Rate",
+            "cancellation": "Free cancellation before 11:59 PM local hotel time on April 11, 2027",
+            "freeCancellation": true,
+            "nightlyAmount": 185,
+            "currency": "EUR",
+            "totalAmount": 555,
+            "taxesIncluded": null,
+            "amountBasis": "unknown",
+            "prepaid": false,
+            "preTaxVerified": false,
+            "collectionMethod": "official-booking-form",
+            "roomPoolCode": "d000000002",
+            "checkIn": "2027-04-13",
+            "checkOut": "2027-04-16",
+            "adults": 2,
+            "comparable": false,
+            "capturedAt": "2026-12-08T01:08:31.498Z",
+            "totalKrw": 791341,
+            "browser": {
+              "platform": "linux-x64",
+              "headless": false,
+              "channel": "external-chrome-cdp",
+              "executable": null,
+              "persistent": true,
+              "authMethod": "cdp-profile",
+              "userDataDir": null,
+              "browserVersion": "158.0.8127.108"
+            },
+            "networkMetadata": [
+              {
+                "method": "POST",
+                "resourceType": "xhr",
+                "status": 200,
+                "url": "https://www.marriott.com/mi/phoenix-reservation/v1/fetchHotelHeaderCustomerData"
+              },
+              {
+                "method": "POST",
+                "resourceType": "fetch",
+                "status": 200,
+                "url": "https://www.marriott.com/mi/query/PhoenixBookDTTGetRateDetails"
+              },
+              {
+                "method": "POST",
+                "resourceType": "fetch",
+                "status": 200,
+                "url": "https://www.marriott.com/mi/query/PhoenixBookDTTGetRateDetails"
+              },
+              {
+                "method": "GET",
+                "resourceType": "document",
+                "status": 307,
+                "url": "https://www.marriott.com/reservation/reviewDetails.mi"
+              },
+              {
+                "method": "GET",
+                "resourceType": "document",
+                "status": 200,
+                "url": "https://www.marriott.com/reservation/reviewguestinformation.mi"
+              }
+            ],
+            "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
+            "officialUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
+            "note": "공식 동일 객실·일정·인원의 표시가 확인. 세금·수수료 제외 근거와 상세 조건은 정밀 검증 결과를 확인하세요."
+          }
+        }
+      ]
     }
   ],
   "config": {
@@ -170718,47 +171007,18 @@
     ]
   },
   "collectorStatus": {
-    "capturedAt": "2026-12-07T02:34:06.395Z",
+    "capturedAt": "2026-12-08T01:08:52.109Z",
     "results": [
       {
         "id": "madrid-carlton",
-        "status": "blocked",
-        "state": "blocked",
-        "error": "confirming specific dates: 요금 전환 상태: blocked",
-        "capturedAt": "2026-12-07T02:32:17.506Z",
-        "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/",
-        "diagnostics": {
-          "stage": "confirming specific dates",
-          "responseStatus": null,
-          "finalUrl": "https://www.marriott.com/reservation/availabilitySearch.mi?destinationAddress.country=&lengthOfStay=4&fromDate=04%2F03%2F2027&toDate=04%2F07%2F2027&numberOfRooms=1&numberOfAdults=2&guestCountBox=2+Adults+Per+Room&childrenCountBox=0+Children+Per+Room&roomCountBox=1+Rooms&childrenCount=0&childrenAges=&clusterCode=none&corporateCode=&groupCode=&isHwsGroupSearch=true&propertyCode=MADCA&useRewardsPoints=false&flexibleDateSearch=false&t-start=04%2F03%2F2027&t-end=04%2F07%2F2027&fromDateDefaultFormat=04%2F03%2F2027&toDateDefaultFormat=04%2F07%2F2027&fromToDate_submit=04%2F07%2F2027&fromToDate=04%2F03%2F2027&roomPoolCode=doub",
-          "title": "Access Denied",
-          "bodyLength": 230,
-          "selectors": {
-            "dateInput": false,
-            "viewRates": false,
-            "roomCards": false,
-            "rateCards": false,
-            "login": false,
-            "cookieConsent": false
-          },
-          "browser": {
-            "platform": "linux-x64",
-            "headless": false,
-            "channel": null,
-            "executable": "/home/runner/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
-            "persistent": false,
-            "browserVersion": "151.0.7922.34",
-            "authMethod": "none"
-          }
-        },
         "verification": {
           "schemaVersion": 1,
           "scope": "[\"madrid-carlton\",\"2027-04-03\",\"2027-04-07\",2,0,1,\"EUR\",\"Standard King Room / Guest Room / 1 King\",733.6,\"2027-04-02 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-07T01:02:43.034Z",
+          "capturedAt": "2026-12-08T01:02:51.468Z",
           "official": {
             "provider": "Marriott",
             "scope": "[\"madrid-carlton\",\"2027-04-03\",\"2027-04-07\",2,0,1,\"EUR\",\"Standard King Room / Guest Room / 1 King\",733.6,\"2027-04-02 23:59 (호텔 현지시간)\"]",
-            "capturedAt": "2026-12-07T01:02:03.014Z",
+            "capturedAt": "2026-12-08T01:02:08.612Z",
             "status": "pending",
             "state": "detailed-policy-observed",
             "facts": {
@@ -170823,7 +171083,7 @@
               "checkIn": "2027-04-03",
               "checkOut": "2027-04-07",
               "adults": 2,
-              "capturedAt": "2026-12-07T01:02:22.941Z",
+              "capturedAt": "2026-12-08T01:02:28.381Z",
               "freeCancellation": true,
               "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/"
             }
@@ -170832,7 +171092,7 @@
             {
               "provider": "Hotels.com",
               "scope": "[\"madrid-carlton\",\"2027-04-03\",\"2027-04-07\",2,0,1,\"EUR\",\"Standard King Room / Guest Room / 1 King\",733.6,\"2027-04-02 23:59 (호텔 현지시간)\"]",
-              "capturedAt": "2026-12-07T01:02:42.951Z",
+              "capturedAt": "2026-12-08T01:02:51.390Z",
               "status": "error",
               "state": "cancellation-policy-timeout",
               "facts": {
@@ -170992,47 +171252,27 @@
               }
             }
           ]
+        },
+        "status": "ok",
+        "state": "ok",
+        "error": null,
+        "capturedAt": "2026-12-08T01:02:28.381Z",
+        "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/",
+        "diagnostics": {
+          "finalUrl": null,
+          "browser": null
         }
       },
       {
         "id": "bilbao-ercilla",
-        "status": "blocked",
-        "state": "blocked",
-        "error": "confirming specific dates: 요금 전환 상태: blocked",
-        "capturedAt": "2026-12-07T02:32:50.675Z",
-        "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
-        "diagnostics": {
-          "stage": "confirming specific dates",
-          "responseStatus": null,
-          "finalUrl": "https://www.marriott.com/reservation/availabilitySearch.mi?destinationAddress.country=&lengthOfStay=3&fromDate=04%2F07%2F2027&toDate=04%2F10%2F2027&numberOfRooms=1&numberOfAdults=2&guestCountBox=2+Adults+Per+Room&childrenCountBox=0+Children+Per+Room&roomCountBox=1+Rooms&childrenCount=0&childrenAges=&clusterCode=none&corporateCode=&groupCode=&isHwsGroupSearch=true&propertyCode=BIOAK&useRewardsPoints=false&flexibleDateSearch=false&t-start=04%2F07%2F2027&t-end=04%2F10%2F2027&fromDateDefaultFormat=04%2F07%2F2027&toDateDefaultFormat=04%2F10%2F2027&fromToDate_submit=04%2F10%2F2027&fromToDate=04%2F07%2F2027&roomPoolCode=genr",
-          "title": "Access Denied",
-          "bodyLength": 230,
-          "selectors": {
-            "dateInput": false,
-            "viewRates": false,
-            "roomCards": false,
-            "rateCards": false,
-            "login": false,
-            "cookieConsent": false
-          },
-          "browser": {
-            "platform": "linux-x64",
-            "headless": false,
-            "channel": null,
-            "executable": "/home/runner/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
-            "persistent": false,
-            "browserVersion": "151.0.7922.34",
-            "authMethod": "none"
-          }
-        },
         "verification": {
           "schemaVersion": 1,
           "scope": "[\"bilbao-ercilla\",\"2027-04-07\",\"2027-04-10\",2,0,1,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",473,\"2027-04-06 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-07T01:04:40.059Z",
+          "capturedAt": "2026-12-08T01:04:50.924Z",
           "official": {
             "provider": "Marriott",
             "scope": "[\"bilbao-ercilla\",\"2027-04-07\",\"2027-04-10\",2,0,1,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",473,\"2027-04-06 23:59 (호텔 현지시간)\"]",
-            "capturedAt": "2026-12-07T01:04:00.828Z",
+            "capturedAt": "2026-12-08T01:04:09.821Z",
             "status": "pending",
             "state": "detailed-policy-observed",
             "facts": {
@@ -171094,7 +171334,7 @@
               "checkIn": "2027-04-07",
               "checkOut": "2027-04-10",
               "adults": 2,
-              "capturedAt": "2026-12-07T01:04:20.480Z",
+              "capturedAt": "2026-12-08T01:04:30.356Z",
               "freeCancellation": true,
               "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/"
             }
@@ -171103,7 +171343,7 @@
             {
               "provider": "Hotels.com",
               "scope": "[\"bilbao-ercilla\",\"2027-04-07\",\"2027-04-10\",2,0,1,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",473,\"2027-04-06 23:59 (호텔 현지시간)\"]",
-              "capturedAt": "2026-12-07T01:04:39.868Z",
+              "capturedAt": "2026-12-08T01:04:50.753Z",
               "status": "pending",
               "state": "checkout-evidence-partial",
               "facts": {
@@ -171304,47 +171544,27 @@
               }
             }
           ]
+        },
+        "status": "ok",
+        "state": "ok",
+        "error": null,
+        "capturedAt": "2026-12-08T01:04:30.356Z",
+        "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
+        "diagnostics": {
+          "finalUrl": null,
+          "browser": null
         }
       },
       {
         "id": "bordeaux-moxy",
-        "status": "blocked",
-        "state": "blocked",
-        "error": "confirming specific dates: 요금 전환 상태: blocked",
-        "capturedAt": "2026-12-07T02:33:31.086Z",
-        "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
-        "diagnostics": {
-          "stage": "confirming specific dates",
-          "responseStatus": null,
-          "finalUrl": "https://www.marriott.com/reservation/availabilitySearch.mi?destinationAddress.country=&lengthOfStay=2&fromDate=04%2F10%2F2027&toDate=04%2F12%2F2027&numberOfRooms=1&numberOfAdults=2&guestCountBox=2+Adults+Per+Room&childrenCountBox=0+Children+Per+Room&roomCountBox=1+Rooms&childrenCount=0&childrenAges=&clusterCode=none&corporateCode=&groupCode=&isHwsGroupSearch=true&propertyCode=BODOX&useRewardsPoints=false&flexibleDateSearch=false&t-start=04%2F10%2F2027&t-end=04%2F12%2F2027&fromDateDefaultFormat=04%2F10%2F2027&toDateDefaultFormat=04%2F12%2F2027&fromToDate_submit=04%2F12%2F2027&fromToDate=04%2F10%2F2027&roomPoolCode=genr",
-          "title": "Access Denied",
-          "bodyLength": 230,
-          "selectors": {
-            "dateInput": false,
-            "viewRates": false,
-            "roomCards": false,
-            "rateCards": false,
-            "login": false,
-            "cookieConsent": false
-          },
-          "browser": {
-            "platform": "linux-x64",
-            "headless": false,
-            "channel": null,
-            "executable": "/home/runner/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
-            "persistent": false,
-            "browserVersion": "151.0.7922.34",
-            "authMethod": "none"
-          }
-        },
         "verification": {
           "schemaVersion": 1,
           "scope": "[\"bordeaux-moxy\",\"2027-04-10\",\"2027-04-12\",2,0,1,\"EUR\",\"Moxy Sleeper / Guest Room / 1 Queen\",278.8,\"2027-04-09 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-07T01:06:37.945Z",
+          "capturedAt": "2026-12-08T01:06:49.652Z",
           "official": {
             "provider": "Marriott",
             "scope": "[\"bordeaux-moxy\",\"2027-04-10\",\"2027-04-12\",2,0,1,\"EUR\",\"Moxy Sleeper / Guest Room / 1 Queen\",278.8,\"2027-04-09 23:59 (호텔 현지시간)\"]",
-            "capturedAt": "2026-12-07T01:05:57.173Z",
+            "capturedAt": "2026-12-08T01:06:09.073Z",
             "status": "pending",
             "state": "detailed-policy-observed",
             "facts": {
@@ -171406,7 +171626,7 @@
               "checkIn": "2027-04-10",
               "checkOut": "2027-04-12",
               "adults": 2,
-              "capturedAt": "2026-12-07T01:06:16.870Z",
+              "capturedAt": "2026-12-08T01:06:28.622Z",
               "freeCancellation": true,
               "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/"
             }
@@ -171415,7 +171635,7 @@
             {
               "provider": "Hotels.com",
               "scope": "[\"bordeaux-moxy\",\"2027-04-10\",\"2027-04-12\",2,0,1,\"EUR\",\"Moxy Sleeper / Guest Room / 1 Queen\",278.8,\"2027-04-09 23:59 (호텔 현지시간)\"]",
-              "capturedAt": "2026-12-07T01:06:37.821Z",
+              "capturedAt": "2026-12-08T01:06:49.564Z",
               "status": "pending",
               "state": "selected-offer-observed",
               "facts": {
@@ -171624,47 +171844,27 @@
               }
             }
           ]
+        },
+        "status": "ok",
+        "state": "ok",
+        "error": null,
+        "capturedAt": "2026-12-08T01:06:28.622Z",
+        "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
+        "diagnostics": {
+          "finalUrl": null,
+          "browser": null
         }
       },
       {
         "id": "barcelona-four-points",
-        "status": "blocked",
-        "state": "blocked",
-        "error": "confirming specific dates: 요금 전환 상태: blocked",
-        "capturedAt": "2026-12-07T02:34:03.652Z",
-        "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
-        "diagnostics": {
-          "stage": "confirming specific dates",
-          "responseStatus": null,
-          "finalUrl": "https://www.marriott.com/reservation/availabilitySearch.mi?destinationAddress.country=&lengthOfStay=3&fromDate=04%2F13%2F2027&toDate=04%2F16%2F2027&numberOfRooms=1&numberOfAdults=2&guestCountBox=2+Adults+Per+Room&childrenCountBox=0+Children+Per+Room&roomCountBox=1+Rooms&childrenCount=0&childrenAges=&clusterCode=none&corporateCode=&groupCode=&isHwsGroupSearch=true&propertyCode=BCNFP&useRewardsPoints=false&flexibleDateSearch=false&t-start=04%2F13%2F2027&t-end=04%2F16%2F2027&fromDateDefaultFormat=04%2F13%2F2027&toDateDefaultFormat=04%2F16%2F2027&fromToDate_submit=04%2F16%2F2027&fromToDate=04%2F13%2F2027&roomPoolCode=king",
-          "title": "Access Denied",
-          "bodyLength": 230,
-          "selectors": {
-            "dateInput": false,
-            "viewRates": false,
-            "roomCards": false,
-            "rateCards": false,
-            "login": false,
-            "cookieConsent": false
-          },
-          "browser": {
-            "platform": "linux-x64",
-            "headless": false,
-            "channel": null,
-            "executable": "/home/runner/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
-            "persistent": false,
-            "browserVersion": "151.0.7922.34",
-            "authMethod": "none"
-          }
-        },
         "verification": {
           "schemaVersion": 1,
           "scope": "[\"barcelona-four-points\",\"2027-04-13\",\"2027-04-16\",2,0,1,\"EUR\",\"Classic Room / 1 King Bed\",665.94,\"2027-04-11 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-07T01:08:33.716Z",
+          "capturedAt": "2026-12-08T01:08:49.511Z",
           "official": {
             "provider": "Marriott",
             "scope": "[\"barcelona-four-points\",\"2027-04-13\",\"2027-04-16\",2,0,1,\"EUR\",\"Classic Room / 1 King Bed\",665.94,\"2027-04-11 23:59 (호텔 현지시간)\"]",
-            "capturedAt": "2026-12-07T01:07:56.993Z",
+            "capturedAt": "2026-12-08T01:08:11.850Z",
             "status": "pending",
             "state": "detailed-policy-observed",
             "facts": {
@@ -171726,7 +171926,7 @@
               "checkIn": "2027-04-13",
               "checkOut": "2027-04-16",
               "adults": 2,
-              "capturedAt": "2026-12-07T01:08:16.513Z",
+              "capturedAt": "2026-12-08T01:08:31.498Z",
               "freeCancellation": true,
               "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/"
             }
@@ -171735,7 +171935,7 @@
             {
               "provider": "Hotels.com",
               "scope": "[\"barcelona-four-points\",\"2027-04-13\",\"2027-04-16\",2,0,1,\"EUR\",\"Classic Room / 1 King Bed\",665.94,\"2027-04-11 23:59 (호텔 현지시간)\"]",
-              "capturedAt": "2026-12-07T01:08:33.553Z",
+              "capturedAt": "2026-12-08T01:08:49.317Z",
               "status": "pending",
               "state": "selected-offer-observed",
               "facts": {
@@ -171946,6 +172146,15 @@
               }
             }
           ]
+        },
+        "status": "ok",
+        "state": "ok",
+        "error": null,
+        "capturedAt": "2026-12-08T01:08:31.498Z",
+        "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
+        "diagnostics": {
+          "finalUrl": null,
+          "browser": null
         }
       }
     ]
