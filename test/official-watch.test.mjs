@@ -7,3 +7,8 @@ test('unknown basis, stale and failed refresh do not invent a decline',()=>{for(
 test('different date or currency is not shown',()=>{assert.equal(officialView(data({...r,checkIn:'2027-04-04'}),s,now).rate,null);assert.equal(officialView(data({...r,currency:'USD'}),s,now).rate,null);});
 test('tax included amount compares to booked total only',()=>{assert.equal(officialView(data({...r,amountBasis:'tax-included',totalAmount:750}),s,now).difference,20);});
 test('latest rate wins even if history order is shuffled',()=>{const d=data({...r,totalAmount:650});d.runs.push({results:[{id:'a',marriott:{...r,totalAmount:500,capturedAt:'2026-12-08T02:00:00Z'}}]});assert.equal(officialView(d,s,now).rate.totalAmount,650);});
+test('confirmed payable total is displayed and compared tax-inclusive without requiring VAT separation',()=>{
+ const d=data({...r,amountBasis:'unknown',totalAmount:700,knownPayableTotal:750,taxInclusiveVerified:true,listedTaxesAndFees:50});
+ const v=officialView(d,s,now);assert.equal(v.rate.totalAmount,750);assert.equal(v.rate.amountBasis,'tax-included');assert.equal(v.difference,20);
+ assert.equal(officialView(data({...r,knownPayableTotal:750,taxInclusiveVerified:false}),s,now).rate.totalAmount,600);
+});

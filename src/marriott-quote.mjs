@@ -1,10 +1,10 @@
 const compact=s=>String(s??'').replace(/\s+/g,' ').trim();
 export function readMarriottQuoteSnapshot(){
  const visible=e=>e.getBoundingClientRect().width&&!e.closest('[aria-hidden="true"]');
- const roomTexts=[...document.querySelectorAll('main div,main span,main p')].filter(e=>visible(e)&&e.childElementCount===0&&/Guest\s*room,/i.test(e.innerText??'')&&(e.innerText??'').length<250).map(e=>e.innerText.trim());
+ const roomTexts=[...document.querySelectorAll('div,span,p,h2,h3')].filter(e=>visible(e)&&/(?:Guest\s*room,|\b[12]\s+(?:King|Queen|Double|Twin|Single)\s+Beds?,)/i.test(e.innerText??'')&&(e.innerText??'').length<250&&!/Guest Information|Payment|Hello,|@|First Name|Last Name|Email|Card Number/i.test(e.innerText??'')).map(e=>e.innerText.trim()).sort((a,b)=>a.length-b.length);
  const room=[...new Set(roomTexts)][0]??null;
  const vat=(document.body.innerText.match(/All rates are quoted (?:exclusive|inclusive) of VAT\./i)??[])[0]??null;
- const headings=[...document.querySelectorAll('h1,h2,h3,h4')].filter(e=>/Summary of Charges/i.test(e.innerText));
+ const headings=[...document.querySelectorAll('h1,h2,h3,h4')].filter(e=>visible(e)&&/Summary of Charges/i.test(e.innerText));
  let lines=[];
  for(const heading of headings){let node=heading;
   for(let depth=0;depth<7&&node;depth++,node=node.parentElement){
@@ -35,7 +35,7 @@ export function parseMarriottQuote(snapshot,stay){
  }
  if(!(roomAmount>0)||taxesAndFees<0||Math.abs(roomAmount+taxesAndFees-totalAmount)>.005)return null;
  const vatExcluded=/All rates are quoted exclusive of VAT\./i.test(snapshot.vatStatement??'');
- return {currency,roomDisplayAmount:roomAmount,totalAmount,listedTaxesAndFees:taxesAndFees,vatStatement:snapshot.vatStatement,preTaxVerified:vatExcluded,...(vatExcluded?{preTaxAmount:roomAmount,amountBasis:'pre-tax',taxesAndFees,knownPayableTotal:totalAmount}:{}),vatSeparationVerified:vatExcluded};
+ return {currency,roomDisplayAmount:roomAmount,totalAmount,listedTaxesAndFees:taxesAndFees,taxInclusiveVerified:true,knownPayableTotal:totalAmount,vatStatement:snapshot.vatStatement,preTaxVerified:vatExcluded,...(vatExcluded?{preTaxAmount:roomAmount,amountBasis:'pre-tax',taxesAndFees,knownPayableTotal:totalAmount}:{}),vatSeparationVerified:vatExcluded};
 }
 // Writer guard: precision status/public assets must never contain account summaries.
 export function assertPublicVerification(value){

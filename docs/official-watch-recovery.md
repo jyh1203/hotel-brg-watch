@@ -10,3 +10,20 @@ Observed failure layers on 2026-12-09:
 No collection authentication, CAPTCHA, tax verification or deployment recovery is claimed by this display change. Continue to use authorized Windows Chrome collection for live Marriott recovery. A fresh success with exact stay, currency and comparable tax/room/cancellation conditions is required for a drop alert.
 
 Tests: official-watch and official-watch-ui cover no-OTA operation, stale/failed observations, mismatched dates/currencies, sorted observations, tax basis, responsive layout, no page errors, and network failure retry. Legacy UI tests now address brg-details.html. Three legacy tests still hard-code old dynamic live prices (Expedia 774, Hotels.com 252.72/35.08/287.80 and claim-plan first offer); their fixtures need isolation before the full suite can be green. Do not describe the full suite as passing.
+
+## Tax-inclusive quote pipeline
+
+- Accept both official non-final review destinations (`reviewDetails.mi` and its `reviewguestinformation.mi` redirect). Do not submit the final reservation button.
+- Extract the observed checkout room, including the current `1 King Bed, Classic Room` wording, rather than requiring the rate-card wording `Guest room,`.
+- Read only public room labels, VAT statements, and closed-set charge/date/currency tokens. Never export the guest/payment ancestor text.
+- Reconcile the room subtotal (or exactly one nightly amount per requested night), estimated taxes/fees, and total. Store `taxInclusiveVerified` and `knownPayableTotal` independently from `preTaxVerified`: inability to separate VAT is not a reason to discard an observed payable total.
+- Attach the payable total to a collected rate only after hotel, observed search scope, checkout room/bed, and quote availability all match. Do not reuse an older quote's taxes with a newer headline.
+- The official-only collector passes `officialOnly` into verification; it must not navigate an OTA merely to collect Marriott totals.
+- The home view uses a confirmed payable total against the saved booked total. BRG's pretax reference remains separate; a displayed total does not prove identical cancellation/payment/inclusion conditions or BRG eligibility.
+
+Targeted regression command:
+`node --test --test-concurrency=1 test/official-watch-ui.test.mjs test/marriott-quote.test.mjs test/official-watch.test.mjs test/collection-verification.test.mjs test/precision-dom.test.mjs`
+
+Live recovery evidence (2026-12-09, dedicated Windows Chrome 158.0.8127.108 via owned-tab CDP): Barcelona 2027-04-13–16, two adults, Classic King checkout quote reconciled EUR 555 + 110.94 = 665.94. The stored reservation total is also EUR 665.94. The real collected payload renders as tax-inclusive EUR 665.94 in the local mobile/desktop watch; no new reservation was made. VAT separation remains unverified and is not needed to display this observed total. Hosted/cloud collection and production deployment remain separate validation steps.
+
+The same recovery run attempted Madrid, Bilbao, and Bordeaux; all three stopped at date selection (`calendar-unavailable`, 30-second click timeout). Their previous successful prices were retained. Do not describe this as four-hotel recovery or production collection success. Targeted tests: 21 passed. Full discovery: 164/168 passed; three pre-existing live-price UI assumptions and an unrelated Goseong test requiring a separately running localhost server remain failing.

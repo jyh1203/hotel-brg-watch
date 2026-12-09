@@ -67,8 +67,8 @@ export async function inspectMarriottPrecision({page,card,rate,stay,observedDate
   if(await modal.count())await modal.getByTestId('close-button').dispatchEvent('click').catch(()=>{});
   const select=card.getByRole('button',{name:'Select Flexible Rate Member Rate',exact:true}).first();
   await select.click({timeout:8000});
-  await page.waitForURL(/\/reservation\/reviewDetails\.mi/,{timeout:18000});
-  await page.waitForFunction(()=>/TOTAL FOR STAY[\s\S]*[\d,.]+\s*[A-Z]{3}/.test(document.body?.innerText??''),null,{timeout:15000});
+  await page.waitForURL(/\/reservation\/(?:reviewDetails|reviewguestinformation)\.mi/i,{timeout:18000});
+  await page.waitForFunction(()=>/TOTAL FOR STAY[\s\S]*[\d,.]+\s*[A-Z]{3}/i.test(document.body?.innerText??''),null,{timeout:15000});
   const summaryHeading=page.getByRole('heading',{name:'Summary of Charges',exact:true});
   if(!await summaryHeading.isVisible().catch(()=>false)){const toggle=page.getByRole('button',{name:'Total for Stay',exact:true});if(await toggle.isVisible().catch(()=>false))await toggle.dispatchEvent('click');}
   await summaryHeading.waitFor({timeout:5000}).catch(()=>{});
@@ -84,5 +84,7 @@ export async function inspectMarriottPrecision({page,card,rate,stay,observedDate
  }catch{evidence.quoteState='quote-details-unavailable';}
 
  const precisionObservation={provider:'Marriott',scope:precisionScope(stay),capturedAt,status:'pending',state:details?'detailed-policy-observed':'rate-card-observed',facts,evidence};
- return {precisionObservation,amountBasis:facts.price?.preTaxVerified?'pre-tax':'unknown',taxesIncluded:facts.price?.preTaxVerified?false:null,...(facts.price?.preTaxVerified?{totalAmount:facts.price.preTaxAmount}:{}),preTaxVerified:facts.price?.preTaxVerified===true};
+ const payable=facts.priceObserved;
+ const verifiedTotal=scopeVerified&&facts.roomIdentity&&facts.hotelId===stay.id&&facts.availabilityVerified&&payable?.taxInclusiveVerified===true;
+ return {...(verifiedTotal?{knownPayableTotal:payable.knownPayableTotal,taxInclusiveVerified:true,listedTaxesAndFees:payable.listedTaxesAndFees}:{}),precisionObservation,amountBasis:facts.price?.preTaxVerified?'pre-tax':'unknown',taxesIncluded:facts.price?.preTaxVerified?false:null,...(facts.price?.preTaxVerified?{totalAmount:facts.price.preTaxAmount}:{}),preTaxVerified:facts.price?.preTaxVerified===true};
 }

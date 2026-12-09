@@ -3,7 +3,7 @@ export function officialView(data,stay,now=Date.now()){
  const valid=r=>r?.status==='ok'&&r.currency===stay.booked.currency&&Number.isFinite(r.totalAmount)&&r.totalAmount>0&&r.checkIn===stay.checkIn&&r.checkOut===stay.checkOut&&r.adults===stay.adults&&r.prepaid===false;
  const attempt=data.collectorStatus?.results?.find(x=>x.id===stay.id);
  const observations=[];
- for(const run of data.runs??[]){const r=run.results?.find(x=>x.id===stay.id)?.marriott;if(valid(r))observations.push({...r,capturedAt:r.capturedAt??run.capturedAt});}
+ for(const run of data.runs??[]){const r=run.results?.find(x=>x.id===stay.id)?.marriott;if(valid(r))observations.push({...r,...(r.taxInclusiveVerified===true&&Number.isFinite(r.knownPayableTotal)?{totalAmount:r.knownPayableTotal,amountBasis:'tax-included',taxesAndFees:r.listedTaxesAndFees}:{}),capturedAt:r.capturedAt??run.capturedAt});}
  const v=attempt?.verification,o=v?.official,f=o?.facts;
  if(valid(o?.rate)&&f?.hotelId===stay.id&&f.search?.checkIn===stay.checkIn&&f.search?.checkOut===stay.checkOut&&f.search?.adults===stay.adults&&f.search?.children===(stay.children??0)&&f.search?.rooms===(stay.rooms??1)&&f.roomIdentity===stay.booked.room){
   const p=f.price,verified=p?.preTaxVerified===true&&p.currency===stay.booked.currency&&Number.isFinite(p.preTaxAmount);

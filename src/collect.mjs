@@ -270,7 +270,7 @@ if (collectMarriott) {
           artifactDir: marriottArtifactDir(stay.id, attempt)
         });
         if(process.env.SKIP_PRECISION!=='1'&&process.env.MARRIOTT_CDP_URL){
-          results[index].verification=await verifyStay(session.context,stay,marriott);
+          results[index].verification=await verifyStay(session.context,stay,marriott,{officialOnly:process.env.MARRIOTT_ONLY==='1'});
           delete marriott.precisionObservation;
         }
       } catch (error) {

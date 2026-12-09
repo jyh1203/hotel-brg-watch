@@ -8,3 +8,12 @@ test('official home isolates OTA failures and renders mobile, desktop and networ
  assert.deepEqual(errors,[]);await page.route('**/official-data.json*',r=>r.fulfill({status:500,body:'failed'}));await page.reload({waitUntil:'networkidle'});assert.match(await page.locator('#cards').innerText(),/다시 시도/);
  }finally{await browser.close();server.kill('SIGTERM');}
 });
+test('official card renders verified payable total instead of the room-only headline',async()=>{
+ const server=spawn(process.execPath,['src/server.mjs'],{stdio:'ignore',env:{...process.env,PORT:'4187'}});const browser=await chromium.launch();
+ try{for(let i=0;i<30;i++){if((await fetch('http://127.0.0.1:4187/').catch(()=>null))?.ok)break;await new Promise(r=>setTimeout(r,100));}
+ const page=await browser.newPage();const data=await (await fetch('http://127.0.0.1:4187/official-data.json')).json();const s=data.config.stays.find(s=>s.id==='barcelona-four-points');
+ data.runs=[{results:[{id:s.id,marriott:{status:'ok',currency:'EUR',totalAmount:555,amountBasis:'unknown',knownPayableTotal:665.94,taxInclusiveVerified:true,listedTaxesAndFees:110.94,prepaid:false,checkIn:s.checkIn,checkOut:s.checkOut,adults:s.adults,capturedAt:new Date().toISOString(),comparable:false}}]}];data.collectorStatus={results:[]};
+ await page.route('**/official-data.json*',r=>r.fulfill({json:data}));await page.goto('http://127.0.0.1:4187/',{waitUntil:'networkidle'});
+ const row=page.locator('[data-stay-id="barcelona-four-points"] .price-row').nth(1);assert.match(await row.innerText(),/665\.94/);assert.match(await row.innerText(),/세금 포함 총액/);assert.doesNotMatch(await row.locator('strong').innerText(),/555/);
+ }finally{await browser.close();server.kill('SIGTERM');}
+});

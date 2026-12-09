@@ -12,3 +12,15 @@ test('writer rejects account-like output and inclusive/unknown VAT cannot become
  for(const text of ['Guest Information','Payment Details','example@example.test','Visa •••• 1234'])assert.throws(()=>assertPublicVerification({evidence:{text}}),/non-public/);
  const snapshot={room:'Standard King Room, Guest room, 1 King',priceLines:['Room 1 x 4 Nights','760.00 EUR','Est. Taxes and Fees','76.00 EUR','Total for Stay','836.00 EUR'],vatStatement:'All rates are quoted inclusive of VAT.'};assert.equal(parseMarriottQuote(snapshot,stay).preTaxVerified,false);assert.equal(parseMarriottQuote({...snapshot,vatStatement:null},stay).preTaxVerified,false);
 });
+test('reconciled inclusive quote retains payable total without inventing pretax amounts',()=>{
+ const q={room:'Standard King Room, Guest room, 1 King',priceLines:['Room 1 x 4 Nights','760.00 EUR','Est. Taxes and Fees','76.00 EUR','Total for Stay','836.00 EUR'],vatStatement:'All rates are quoted inclusive of VAT.'};
+ const p=parseMarriottQuote(q,stay);assert.equal(p.taxInclusiveVerified,true);assert.equal(p.knownPayableTotal,836);assert.equal(p.preTaxAmount,undefined);
+ assert.equal(parseMarriottQuote({...q,priceLines:q.priceLines.map(x=>x==='836.00 EUR'?'999.00 EUR':x)},stay),null);
+});
+test('quote room can have nested formatting outside a main tag',async()=>{
+ const b=await chromium.launch();try{const p=await b.newPage();await p.setContent('<article><div>Standard King Room, <strong>Guest room,</strong> 1 King</div></article>');assert.equal((await p.evaluate(readMarriottQuoteSnapshot)).room,'Standard King Room, Guest room, 1 King');}finally{await b.close();}
+});
+test('current reviewguestinformation room wording verifies Classic King and exact nightly total',async()=>{
+ const b=await chromium.launch();try{const p=await b.newPage();await p.setContent('<div>1 King Bed, Classic Room</div><section><h1>Summary of Charges</h1><p>Tue, Apr 13, 2027</p><p>185.00EUR</p><p>Wed, Apr 14, 2027</p><p>185.00EUR</p><p>Thu, Apr 15, 2027</p><p>185.00EUR</p><p>Estimated Taxes and Fees</p><p>110.94EUR</p><p>Total for Stay</p><p>665.94EUR</p></section>');const snap=await p.evaluate(readMarriottQuoteSnapshot);const s={booked:{currency:'EUR'},checkIn:'2027-04-13',checkOut:'2027-04-16',match:{roomPatterns:['classic'],bedPatterns:['king'],excludedPatterns:['twin']}};const q=parseMarriottQuote(snap,s);assert.equal(q.knownPayableTotal,665.94);assert.equal(q.roomDisplayAmount,555);assert.equal(q.preTaxVerified,false);assert.equal(parseMarriottQuote({...snap,room:'2 Twin Beds, Classic Room'},s),null);
+ }finally{await b.close();}
+});
