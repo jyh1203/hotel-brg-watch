@@ -5,7 +5,7 @@ test('reservation-first UI: two gates, booking modes, private preferences, point
  try{
   for(let i=0;i<30;i++){if((await fetch('http://127.0.0.1:4177/').catch(()=>null))?.ok)break;await new Promise(r=>setTimeout(r,100));}
   const page=await browser.newPage({timezoneId:'America/New_York'}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('http://127.0.0.1:4177/',{waitUntil:'networkidle'});
+  await page.goto('http://127.0.0.1:4177/brg-details.html',{waitUntil:'networkidle'});
   const card=page.locator('[data-stay-id="bordeaux-moxy"]'),root=card.locator('.claim-plan');
   assert.match(await root.locator('.plan-eyebrow').innerText(),/現在|현재 공식 요금으로 새 예약 검토/);
   assert.match(await root.locator('.dual-check').innerText(),/BRG 조건.*내 예약보다 유리/s);
@@ -50,7 +50,7 @@ test('a fully checked profitable actual reservation becomes ready, then loses re
   data.runs.push({capturedAt:at,results:[{id:s.id,status:'error',marriott:official}]});data.collectorStatus={capturedAt:at,results:[{id:s.id,status:'ok'}]};
   data.otaStatus={capturedAt:at,results:[{id:s.id,providers:[{provider:'Booking.com',scope:stayScope(s),status:'ok',capturedAt:at,currency:'EUR',amountBasis:'pre-tax',totalAmount:200,hotelMatched:true,roomContext:s.booked.room,checkIn:s.checkIn,checkOut:s.checkOut,adults:s.adults,children:0,rooms:1,cancellationPolicyMatched:true,inclusionsMatched:true,paymentPolicyMatched:true,publicRate:true,restrictionsChecked:true,availabilityVerified:true}]}]};
   const page=await browser.newPage();await page.clock.install({time:new Date(now)});
-  await page.route('**/data.json*',r=>r.fulfill({json:data}));await page.goto('http://127.0.0.1:4178/',{waitUntil:'networkidle'});
+  await page.route('**/data.json*',r=>r.fulfill({json:data}));await page.goto('http://127.0.0.1:4178/brg-details.html',{waitUntil:'networkidle'});
   await page.evaluate(({id,scope,reservedAt})=>localStorage.setItem('brg-plan:v1:'+id,JSON.stringify({scope,mode:'new',reservedAt,reservedRoomAmount:300,bookingConfirmed:true})),{id:s.id,scope:reservationScope(s),reservedAt});await page.reload({waitUntil:'networkidle'});
   const root=page.locator(`[data-stay-id="${s.id}"] .claim-plan`);assert.equal(await root.locator('.claim-overview').getAttribute('data-plan-state'),'ready');assert.match(await root.locator('h3').innerText(),/두 조건 충족/);
   await root.locator('.plan-primary').click();await root.locator('.packet>summary').click();assert.match(await root.locator('textarea').inputValue(),/BRG 신청 준비/);

@@ -1,0 +1,21 @@
+// Official monitoring deliberately has no OTA/BRG module dependency.
+export function officialView(data,stay,now=Date.now()){
+ const valid=r=>r?.status==='ok'&&r.currency===stay.booked.currency&&Number.isFinite(r.totalAmount)&&r.totalAmount>0&&r.checkIn===stay.checkIn&&r.checkOut===stay.checkOut&&r.adults===stay.adults&&r.prepaid===false;
+ const attempt=data.collectorStatus?.results?.find(x=>x.id===stay.id);
+ const observations=[];
+ for(const run of data.runs??[]){const r=run.results?.find(x=>x.id===stay.id)?.marriott;if(valid(r))observations.push({...r,capturedAt:r.capturedAt??run.capturedAt});}
+ const v=attempt?.verification,o=v?.official,f=o?.facts;
+ if(valid(o?.rate)&&f?.hotelId===stay.id&&f.search?.checkIn===stay.checkIn&&f.search?.checkOut===stay.checkOut&&f.search?.adults===stay.adults&&f.search?.children===(stay.children??0)&&f.search?.rooms===(stay.rooms??1)&&f.roomIdentity===stay.booked.room){
+  const p=f.price,verified=p?.preTaxVerified===true&&p.currency===stay.booked.currency&&Number.isFinite(p.preTaxAmount);
+  observations.push({...o.rate,capturedAt:o.rate.capturedAt??o.capturedAt,amountBasis:verified?'pre-tax':'unknown',totalAmount:verified?p.preTaxAmount:o.rate.totalAmount,comparable:verified&&f.availabilityVerified===true,knownPayableTotal:verified?p.knownPayableTotal:null,taxesAndFees:verified?p.taxesAndFees:null});
+ }
+ observations.sort((a,b)=>(Date.parse(b.capturedAt)||0)-(Date.parse(a.capturedAt)||0));
+ const rate=observations[0]??null,age=rate?now-Date.parse(rate.capturedAt):NaN;
+ const stale=!Number.isFinite(age)||age<0||age>86400000;
+ const failed=Boolean(attempt&&!['ok','not-collected'].includes(attempt.status));
+ const basis=rate?.amountBasis;
+ const baseline=basis==='pre-tax'?stay.booked.roomSubtotal:basis==='tax-included'?stay.booked.total:null;
+ const difference=rate&&Number.isFinite(baseline)?Math.round((baseline-rate.totalAmount)*100)/100:null;
+ const comparable=Boolean(rate&&rate.comparable===true&&!stale&&!failed&&difference!==null);
+ return {stay,rate,attempt,stale,failed,difference,comparable,lower:comparable&&difference>0.005};
+}

@@ -5,7 +5,7 @@ test('reservation-first dashboard retains price evidence, actions and collapsed 
  const server=spawn(process.execPath,['src/server.mjs'],{stdio:'ignore',env:{...process.env,PORT:'4174'}});const browser=await chromium.launch();
  try{
   for(let i=0;i<30;i++){if((await fetch('http://127.0.0.1:4174/').catch(()=>null))?.ok)break;await new Promise(r=>setTimeout(r,100));}
-  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4174/',{waitUntil:'networkidle'});
+  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4174/brg-details.html',{waitUntil:'networkidle'});
   assert.equal(await page.locator('.card').count(),fixture.config.stays.length);assert.equal(await page.locator('#summary>div').count(),2);
   assert.equal(await page.locator('details[open]').count(),0);assert.equal(await page.locator('.chart,.brg-threshold,.google-opportunity,.brg-form').count(),0);
   const madrid=page.locator('[data-stay-id="madrid-carlton"]');await madrid.locator('.price-details>summary').click();const booking=madrid.locator('.seller-price').filter({hasText:'Booking.com'});const expedia=madrid.locator('.seller-price').filter({hasText:'Expedia'});

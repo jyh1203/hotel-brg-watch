@@ -3,7 +3,7 @@ test('automatic verification evidence is discoverable, with source confirmations
  const server=spawn(process.execPath,['src/server.mjs'],{stdio:'ignore',env:{...process.env,PORT:'4179'}}),browser=await chromium.launch();
  try{
   for(let i=0;i<30;i++){if((await fetch('http://127.0.0.1:4179/').catch(()=>null))?.ok)break;await new Promise(r=>setTimeout(r,100));}
-  const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4179/',{waitUntil:'networkidle'});
+  const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4179/brg-details.html',{waitUntil:'networkidle'});
   const root=page.locator('[data-stay-id="bordeaux-moxy"] .claim-plan'),detail=root.locator('.precision-details');assert.equal(await detail.locator('.precision-source').first().isVisible(),false);
   await detail.locator(':scope>summary').click();assert.equal(await detail.locator('.precision-source').count(),2);
   const hotels=detail.locator('.precision-source').filter({hasText:'Hotels.com'});assert.match(await hotels.innerText(),/성인 2.*아동 0.*객실 1/s);assert.match(await hotels.innerText(),/Europe\/Paris/);assert.match(await hotels.innerText(),/€252\.72.*€35\.08.*€287\.80/s);assert.match(await hotels.innerText(),/객실 이름 대응 추가 확인/);

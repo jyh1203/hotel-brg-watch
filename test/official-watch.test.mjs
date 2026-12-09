@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {officialView} from '../site/official-watch.js';
+const now=Date.parse('2026-12-09T03:00:00Z'),s={id:'a',checkIn:'2027-04-03',checkOut:'2027-04-07',adults:2,booked:{currency:'EUR',room:'King',roomSubtotal:700,total:770}};
+const r={status:'ok',currency:'EUR',totalAmount:600,amountBasis:'pre-tax',prepaid:false,checkIn:s.checkIn,checkOut:s.checkOut,adults:2,capturedAt:'2026-12-09T02:00:00Z',comparable:true};
+const data=rate=>({runs:[{results:[{id:'a',marriott:rate}]}]});
+test('same-basis verified official decline works without OTA data',()=>{assert.equal(officialView(data(r),s,now).lower,true);});
+test('unknown basis, stale and failed refresh do not invent a decline',()=>{for(const rate of [{...r,amountBasis:'unknown'},{...r,capturedAt:'2026-12-01T00:00:00Z'},{...r,comparable:false}])assert.equal(officialView(data(rate),s,now).lower,false);const d=data(r);d.collectorStatus={results:[{id:'a',status:'blocked',state:'blocked'}]};assert.equal(officialView(d,s,now).rate.totalAmount,600);assert.equal(officialView(d,s,now).lower,false);});
+test('different date or currency is not shown',()=>{assert.equal(officialView(data({...r,checkIn:'2027-04-04'}),s,now).rate,null);assert.equal(officialView(data({...r,currency:'USD'}),s,now).rate,null);});
+test('tax included amount compares to booked total only',()=>{assert.equal(officialView(data({...r,amountBasis:'tax-included',totalAmount:750}),s,now).difference,20);});
+test('latest rate wins even if history order is shuffled',()=>{const d=data({...r,totalAmount:650});d.runs.push({results:[{id:'a',marriott:{...r,totalAmount:500,capturedAt:'2026-12-08T02:00:00Z'}}]});assert.equal(officialView(d,s,now).rate.totalAmount,650);});

@@ -6,7 +6,7 @@ test('Google amount compares with no fees, optional fees do not unlock BRG, mobi
  try{
   for(let i=0;i<30;i++){if((await fetch('http://127.0.0.1:4176/').catch(()=>null))?.ok)break;await new Promise(r=>setTimeout(r,100));}
   const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('http://127.0.0.1:4176/',{waitUntil:'networkidle'});
+  await page.goto('http://127.0.0.1:4176/brg-details.html',{waitUntil:'networkidle'});
   const card=page.locator('[data-stay-id="madrid-carlton"]').first();
   const form=card.locator('.quick-price-form');const output=form.locator('output');
   await card.locator('.price-details>summary').click();
