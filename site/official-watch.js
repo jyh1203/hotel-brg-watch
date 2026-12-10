@@ -2,6 +2,7 @@
 export function officialView(data,stay,now=Date.now()){
  const valid=r=>r?.status==='ok'&&r.currency===stay.booked.currency&&Number.isFinite(r.totalAmount)&&r.totalAmount>0&&r.checkIn===stay.checkIn&&r.checkOut===stay.checkOut&&r.adults===stay.adults&&r.prepaid===false;
  const attempt=data.collectorStatus?.results?.find(x=>x.id===stay.id);
+ const manual=(data.manualReview?.results??[]).filter(x=>x.id===stay.id&&x.checkIn===stay.checkIn&&x.checkOut===stay.checkOut&&x.adults===stay.adults&&x.children===(stay.children??0)&&x.rooms===(stay.rooms??1)&&x.state==='rate-list-accessible-room-unconfirmed'&&x.method==='signed-in-desktop-ui'&&Number.isFinite(Date.parse(x.capturedAt))&&now-Date.parse(x.capturedAt)>=0&&now-Date.parse(x.capturedAt)<=86400000).sort((a,b)=>Date.parse(b.capturedAt)-Date.parse(a.capturedAt))[0]??null;
  const observations=[];
  for(const run of data.runs??[]){const r=run.results?.find(x=>x.id===stay.id)?.marriott;if(valid(r))observations.push({...r,...(r.taxInclusiveVerified===true&&Number.isFinite(r.knownPayableTotal)?{totalAmount:r.knownPayableTotal,amountBasis:'tax-included',taxesAndFees:r.listedTaxesAndFees}:{}),capturedAt:r.capturedAt??run.capturedAt});}
  const v=attempt?.verification,o=v?.official,f=o?.facts;
@@ -17,5 +18,5 @@ export function officialView(data,stay,now=Date.now()){
  const baseline=basis==='pre-tax'?stay.booked.roomSubtotal:basis==='tax-included'?stay.booked.total:null;
  const difference=rate&&Number.isFinite(baseline)?Math.round((baseline-rate.totalAmount)*100)/100:null;
  const comparable=Boolean(rate&&rate.comparable===true&&!stale&&!failed&&difference!==null);
- return {stay,rate,attempt,stale,failed,difference,comparable,lower:comparable&&difference>0.005};
+ return {stay,rate,attempt,manual,stale,failed,difference,comparable,lower:comparable&&difference>0.005};
 }

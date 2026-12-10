@@ -12,3 +12,13 @@ test('confirmed payable total is displayed and compared tax-inclusive without re
  const v=officialView(d,s,now);assert.equal(v.rate.totalAmount,750);assert.equal(v.rate.amountBasis,'tax-included');assert.equal(v.difference,20);
  assert.equal(officialView(data({...r,knownPayableTotal:750,taxInclusiveVerified:false}),s,now).rate.totalAmount,600);
 });
+
+test('signed-in manual access evidence is scoped, expires, and never clears collector failure',()=>{
+ const s={id:'audit',checkIn:'2027-04-03',checkOut:'2027-04-07',adults:2,booked:{currency:'EUR',total:733.6}};
+ const now=Date.parse('2026-12-10T12:00:00Z');
+ const x={id:s.id,checkIn:s.checkIn,checkOut:s.checkOut,adults:2,children:0,rooms:1,state:'rate-list-accessible-room-unconfirmed',method:'signed-in-desktop-ui',capturedAt:'2026-12-10T11:00:00Z'};
+ const d={runs:[],collectorStatus:{results:[{id:s.id,status:'error',state:'blocked'}]},manualReview:{results:[x]}};
+ const v=officialView(d,s,now);assert.ok(v.manual);assert.equal(v.failed,true);assert.equal(v.rate,null);assert.equal(v.comparable,false);
+ assert.equal(officialView(d,{...s,adults:1},now).manual,null);
+ assert.equal(officialView(d,s,now+86400000).manual,null);
+});

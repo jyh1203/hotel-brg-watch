@@ -1,0 +1,23 @@
+{
+  "results": [
+    {
+      "id": "madrid-carlton",
+      "capturedAt": "2026-12-10T11:45:14.422363+00:00",
+      "checkIn": "2027-04-03",
+      "checkOut": "2027-04-07",
+      "adults": 2,
+      "children": 0,
+      "rooms": 1,
+      "state": "rate-list-accessible-room-unconfirmed",
+      "method": "signed-in-desktop-ui",
+      "observedRooms": [
+        "Standard 2 Twins Room, Guest room, 2 Twin",
+        "Standard Queen Room, Guest room, 1 Queen",
+        "Standard Plus 2Twins room, Guest room, 2 Twin",
+        "Standard Plus King Room, Guest room, 1 King",
+        "Junior Suite 2 Twins Room, Junior Suite, 2 Twin",
+        "Junior Suite King Room, Junior Suite, 1 King"
+      ]
+    }
+  ]
+}
