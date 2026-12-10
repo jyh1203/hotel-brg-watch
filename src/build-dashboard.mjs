@@ -7,7 +7,7 @@ const config = JSON.parse(await fs.readFile(path.join(root, "config/stays.json")
 let manualReview = {results:[]};
 try { manualReview = JSON.parse(await fs.readFile(path.join(root, 'data/manual-review.json'), 'utf8')); } catch (e) { if(e.code !== 'ENOENT') throw e; }
 // Publish only the closed diagnostic schema, never account/browser content.
-manualReview={results:(manualReview.results??[]).filter(x=>x.state==='rate-list-accessible-room-unconfirmed'&&x.method==='signed-in-desktop-ui').map(x=>Object.fromEntries(['id','capturedAt','checkIn','checkOut','adults','children','rooms','state','method'].map(k=>[k,x[k]])))};
+manualReview={results:(manualReview.results??[]).filter(x=>['rate-list-accessible-room-unconfirmed','review-quote-verified'].includes(x.state)&&x.method==='signed-in-desktop-ui').map(x=>Object.fromEntries(['id','capturedAt','checkIn','checkOut','adults','children','rooms','state','method','bookedRoom','room','rateName','currency','knownPayableTotal','taxesAndFees','freeCancellationDeadline','cancellationMatched','roomMatched'].map(k=>[k,x[k]])))};
 let collectorStatus = null;
 try { collectorStatus = JSON.parse(await fs.readFile(path.join(root, "data/marriott-status.json"), "utf8")); } catch {}
 let googleStatus = null;

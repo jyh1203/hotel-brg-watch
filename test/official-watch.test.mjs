@@ -22,3 +22,14 @@ test('signed-in manual access evidence is scoped, expires, and never clears coll
  assert.equal(officialView(d,{...s,adults:1},now).manual,null);
  assert.equal(officialView(d,s,now+86400000).manual,null);
 });
+
+test('newer scoped manual quote compares a confirmed total but never changes automated failure',()=>{
+ const now=Date.parse('2026-12-10T12:00:00Z');const stay={id:'b',checkIn:'2027-04-10',checkOut:'2027-04-12',adults:2,booked:{room:'Moxy Queen',currency:'EUR',total:278.8}};
+ const q={id:'b',checkIn:stay.checkIn,checkOut:stay.checkOut,adults:2,children:0,rooms:1,state:'review-quote-verified',method:'signed-in-desktop-ui',capturedAt:'2026-12-10T11:30:00Z',bookedRoom:'Moxy Queen',room:'Moxy Sleeper 1 Queen',roomMatched:true,cancellationMatched:true,currency:'EUR',knownPayableTotal:210.8,taxesAndFees:9.8};
+ const d={runs:[],collectorStatus:{results:[{id:'b',status:'error',state:'blocked',capturedAt:'2026-12-10T10:00:00Z'}]},manualReview:{results:[q]}};
+ const v=officialView(d,stay,now);assert.equal(v.failed,true);assert.equal(v.lower,true);assert.equal(v.difference,68);assert.equal(v.rate.totalAmount,210.8);
+ assert.equal(officialView(d,{...stay,booked:{...stay.booked,total:210.8}},now).lower,false);
+ assert.equal(officialView(d,{...stay,booked:{...stay.booked,room:'Moxy Twin'}},now).rate,null);
+ assert.equal(officialView({...d,collectorStatus:{results:[{...d.collectorStatus.results[0],capturedAt:'2026-12-10T11:45:00Z'}]}},stay,now).comparable,false);
+ assert.equal(officialView(d,stay,now+86400000).manual,null);
+});

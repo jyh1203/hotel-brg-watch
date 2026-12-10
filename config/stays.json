@@ -110,15 +110,15 @@
       },
       "booked": {
         "currency": "EUR",
-        "roomSubtotal": 269.00,
+        "roomSubtotal": 201.00,
         "taxesAndFees": 9.80,
-        "total": 278.80,
-        "nightly": [123.00, 146.00],
+        "total": 210.80,
+        "nightly": null,
         "room": "Moxy Sleeper / Guest Room / 1 Queen",
         "cancellation": "무료취소",
         "cancellationDeadline": "2027-04-09 23:59 (호텔 현지시간)",
         "status": "확정",
-        "note": "BRG 거절 후 기존 예약 확정. 비교 시 객실료 €269와 세금 포함 총액 €278.80을 구분"
+        "note": "사용자 재예약 확정: 객실료 €201 + 세금 €9.80 = 총액 €210.80. 1박 평균 표시는 반올림될 수 있어 총액 우선. 실제 예약 생성 시각은 미확인."
       },
       "match": {
         "roomPatterns": ["moxy sleeper"],
