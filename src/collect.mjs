@@ -15,6 +15,7 @@ import {verifyStay} from './brg-verifier.mjs';
 
 const root = path.resolve(import.meta.dirname, "..");
 const config = JSON.parse(await fs.readFile(path.join(root, "config/stays.json"), "utf8"));
+const officialOnly = process.env.MARRIOTT_ONLY === "1" || config.monitoringMode === "official-rebooking";
 const requestedIds = new Set((process.env.STAY_IDS ?? "").split(",").map((id) => id.trim()).filter(Boolean));
 const stays = requestedIds.size
   ? config.stays.filter((stay) => requestedIds.has(stay.id))
@@ -27,7 +28,7 @@ const otaStatusPath = path.join(root, "data/ota-status.json");
 const artifactRoot = path.join(root, "artifacts", new Date().toISOString().slice(0, 10));
 let otaBrowser = null;
 let otaContext = null;
-if (process.env.OTA_CDP_URL && process.env.SKIP_OTA !== '1' && process.env.MARRIOTT_ONLY !== '1') {
+if (process.env.OTA_CDP_URL && process.env.SKIP_OTA !== '1' && !officialOnly) {
   try {
     otaBrowser = await chromium.connectOverCDP(process.env.OTA_CDP_URL, {timeout:15000,noDefaults:true});
     // Owned tabs only; each offer must independently prove guest-public access.
@@ -209,7 +210,7 @@ async function collectStay(browser, stay, fx) {
 
 await fs.mkdir(path.dirname(historyPath), { recursive: true });
 const collectMarriott = process.env.SKIP_MARRIOTT !== "1";
-const googleBrowser = process.env.MARRIOTT_ONLY === "1" ? null : await chromium.launch({
+const googleBrowser = officialOnly ? null : await chromium.launch({
   headless: process.env.PLAYWRIGHT_HEADFUL !== "1"
 });
 const fx = await krwRates();
@@ -270,7 +271,7 @@ if (collectMarriott) {
           artifactDir: marriottArtifactDir(stay.id, attempt)
         });
         if(process.env.SKIP_PRECISION!=='1'&&process.env.MARRIOTT_CDP_URL){
-          results[index].verification=await verifyStay(session.context,stay,marriott,{officialOnly:process.env.MARRIOTT_ONLY==='1'});
+          results[index].verification=await verifyStay(session.context,stay,marriott,{officialOnly:officialOnly});
           delete marriott.precisionObservation;
         }
       } catch (error) {
@@ -352,11 +353,11 @@ async function saveAttempts(file, next) {
   await fs.writeFile(file, `${JSON.stringify(next, null, 2)}\n`);
 }
 if (collectMarriott) await saveAttempts(marriottStatusPath, statusRun);
-if (process.env.MARRIOTT_ONLY !== '1' && process.env.SKIP_OTA !== '1') await saveAttempts(otaStatusPath, {
+if (!officialOnly && process.env.SKIP_OTA !== '1') await saveAttempts(otaStatusPath, {
   capturedAt: runTimestamp(), results: results.map(result => ({id:result.id, providers:result.otaChecks ?? [],
     state:result.status === 'ok' ? 'attempted' : 'google-unavailable'}))
 });
-if (process.env.MARRIOTT_ONLY !== '1') await saveAttempts(googleStatusPath, {
+if (!officialOnly) await saveAttempts(googleStatusPath, {
   capturedAt: runTimestamp(),
   results: results.map(result => ({ id: result.id, status: result.status,
     capturedAt: runTimestamp(), error: result.error ?? null,
@@ -381,7 +382,7 @@ if (persistedResults.length) {
 console.log(JSON.stringify({ ...run, attempts: results }, null, 2));
 
 const marriottFailed = collectMarriott && results.some(result => result.marriott?.status !== "ok" && result.marriott?.status !== 'excluded');
-const googleFailed = process.env.MARRIOTT_ONLY !== "1" && results.some(result => result.status !== "ok");
+const googleFailed = !officialOnly && results.some(result => result.status !== "ok");
 if (marriottFailed || googleFailed) process.exitCode = 2;
 // A Playwright CDP transport keeps Node's event loop alive. All files and logs
 // are complete here, so terminate only this collector process and leave the

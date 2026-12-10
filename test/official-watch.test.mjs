@@ -33,3 +33,7 @@ test('newer scoped manual quote compares a confirmed total but never changes aut
  assert.equal(officialView({...d,collectorStatus:{results:[{...d.collectorStatus.results[0],capturedAt:'2026-12-10T11:45:00Z'}]}},stay,now).comparable,false);
  assert.equal(officialView(d,stay,now+86400000).manual,null);
 });
+
+test('rebooking comparison includes small savings without a BRG percentage gate',()=>{
+ const s={id:'r',checkIn:'2027-04-10',checkOut:'2027-04-12',adults:2,booked:{currency:'EUR',total:210.8}};const now=Date.parse('2026-12-10T12:00:00Z');const rate={status:'ok',currency:'EUR',totalAmount:210,amountBasis:'tax-included',prepaid:false,checkIn:s.checkIn,checkOut:s.checkOut,adults:2,capturedAt:new Date(now).toISOString(),comparable:true};const v=officialView({runs:[{results:[{id:'r',marriott:rate}]}]},s,now);assert.equal(v.lower,true);assert.equal(v.difference,0.8);
+});

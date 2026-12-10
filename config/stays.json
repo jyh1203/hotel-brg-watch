@@ -1,5 +1,6 @@
 {
   "currency": "KRW",
+  "monitoringMode": "official-rebooking",
   "fallbackKrwPerUnit": {
     "EUR": 1600,
     "JPY": 9.5
