@@ -21,10 +21,11 @@ const stays = requestedIds.size
   ? config.stays.filter((stay) => requestedIds.has(stay.id))
   : config.stays;
 if (!stays.length) throw new Error("STAY_IDS와 일치하는 호텔이 없습니다.");
-const historyPath = path.join(root, "data/history.json");
-const marriottStatusPath = path.join(root, "data/marriott-status.json");
-const googleStatusPath = path.join(root, "data/google-status.json");
-const otaStatusPath = path.join(root, "data/ota-status.json");
+const dataDir = process.env.MARRIOTT_COLLECTION_DATA_DIR ? path.resolve(process.env.MARRIOTT_COLLECTION_DATA_DIR) : path.join(root, "data");
+const historyPath = path.join(dataDir, "history.json");
+const marriottStatusPath = path.join(dataDir, "marriott-status.json");
+const googleStatusPath = path.join(dataDir, "google-status.json");
+const otaStatusPath = path.join(dataDir, "ota-status.json");
 const artifactRoot = path.join(root, "artifacts", new Date().toISOString().slice(0, 10));
 let otaBrowser = null;
 let otaContext = null;
@@ -217,7 +218,7 @@ const fx = await krwRates();
 const results = [];
 for (const stay of stays) {
   console.log(`Checking ${stay.hotel}...`);
-  let result = process.env.MARRIOTT_ONLY === "1"
+  let result = officialOnly
     ? { id: stay.id, hotel: stay.hotel, status: "not-collected", error: "공식가만 갱신한 실행입니다. Google은 최근 수집 시각을 참고하세요." }
     : await collectStay(googleBrowser, stay, fx);
   if (result.status === "error") {

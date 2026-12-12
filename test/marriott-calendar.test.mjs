@@ -8,3 +8,12 @@ test('Marriott range uses visible full-year calendar endpoints despite hidden su
   await page.locator('td.end-date:not(.off)').first().evaluate(n=>n.classList.remove('end-date'));assert.equal(await page.evaluate(readMarriottCalendarRange),null);
  }finally{await browser.close();}
 });
+
+test('date selection uses the matching visible month even when other calendars contain the same day',async()=>{
+ const {pickDate}=await import('../src/marriott.mjs');
+ const browser=await chromium.launch();try{
+  const page=await browser.newPage();
+  await page.setContent('<table><tr><th class="month">March 2027</th></tr><tr><td class="available" onclick="document.title=\'wrong\'">10</td></tr></table><table style="display:none"><tr><th class="month">April 2027</th></tr><tr><td class="available">10</td></tr></table><table><tr><th class="month">April 2027</th></tr><tr><td class="available" onclick="document.title=\'correct\'">10</td></tr></table>');
+  await pickDate(page,'2027-04-10');assert.equal(await page.title(),'correct');
+ }finally{await browser.close();}
+});

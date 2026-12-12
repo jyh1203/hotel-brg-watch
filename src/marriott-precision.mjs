@@ -1,3 +1,4 @@
+import {dismissMarriottConsent} from './marriott-consent.mjs';
 import {readMarriottQuoteSnapshot,parseMarriottQuote} from './marriott-quote.mjs';
 import {parseExactCancellation,precisionScope} from './brg-precision.mjs';
 const compact=s=>String(s??'').replace(/\s+/g,' ').trim();
@@ -61,17 +62,23 @@ export async function inspectMarriottPrecision({page,card,rate,stay,observedDate
  facts.payment=/credit card (?:is )?required[^.]*guarantee|guarantee[^.]*credit card/i.test(details)&&/pay (?:at|upon)|upon (?:arrival|check-in)|at (?:the )?hotel|during your stay/i.test(details)?{timing:'property',guarantee:'card'}:null;
  facts.inclusions=/room only|no meals|breakfast (?:is )?not included/i.test(details)?{breakfast:false}:/includes breakfast|breakfast included/i.test(details)?{breakfast:true}:null;
  facts.price=parseMarriottDetailedPrice(details,stay.booked.currency);
+ let quoteStage='selecting-rate';
  try{
+  await dismissMarriottConsent(page);
   // Select only the observed flexible member quote. This is not the final booking action.
   const modal=page.locator('[aria-describedby="rateDetailsContent"]:visible').first();
   if(await modal.count())await modal.getByTestId('close-button').dispatchEvent('click').catch(()=>{});
   const select=card.getByRole('button',{name:'Select Flexible Rate Member Rate',exact:true}).first();
   await select.click({timeout:8000});
+  quoteStage='waiting-for-review';
   await page.waitForURL(/\/reservation\/(?:reviewDetails|reviewguestinformation)\.mi/i,{timeout:18000});
-  await page.waitForFunction(()=>/TOTAL FOR STAY[\s\S]*[\d,.]+\s*[A-Z]{3}/i.test(document.body?.innerText??''),null,{timeout:15000});
+  quoteStage='opening-charge-summary';
+  await dismissMarriottConsent(page, {waitMs:1500});
   const summaryHeading=page.getByRole('heading',{name:'Summary of Charges',exact:true});
-  if(!await summaryHeading.isVisible().catch(()=>false)){const toggle=page.getByRole('button',{name:'Total for Stay',exact:true});if(await toggle.isVisible().catch(()=>false))await toggle.dispatchEvent('click');}
-  await summaryHeading.waitFor({timeout:5000}).catch(()=>{});
+  if(!await summaryHeading.isVisible().catch(()=>false)){const toggle=page.getByRole('button',{name:'Total for Stay',exact:true});if(await toggle.waitFor({state:'visible',timeout:10000}).then(()=>true,()=>false))await toggle.click({timeout:5000});}
+  await summaryHeading.waitFor({timeout:10000});
+  quoteStage='reading-charge-summary';
+  await page.waitForFunction(()=>/TOTAL FOR STAY[\s\S]*[\d,.]+\s*[A-Z]{3}/i.test(document.body?.innerText??''),null,{timeout:10000});
   const quote=await page.evaluate(readMarriottQuoteSnapshot);
   const roomMatches=quote.room&&(stay.match?.roomPatterns??[]).every(p=>new RegExp(p,'i').test(quote.room))&&(stay.match?.bedPatterns??[]).every(p=>new RegExp(p,'i').test(quote.room))&&!(stay.match?.excludedPatterns??[]).some(p=>new RegExp(p,'i').test(quote.room));
   evidence.checkoutRoom=quote.room;
@@ -80,8 +87,9 @@ export async function inspectMarriottPrecision({page,card,rate,stay,observedDate
    facts.availabilityVerified=true;
    evidence.quotePriceLines=quote.priceLines;evidence.vatStatement=quote.vatStatement;
    facts.priceObserved=parseMarriottQuote(quote,stay);if(facts.priceObserved?.preTaxVerified)facts.price=facts.priceObserved;
+   evidence.quoteState=facts.priceObserved?.taxInclusiveVerified?'payable-total-observed':'payable-total-unverified';
   }
- }catch{evidence.quoteState='quote-details-unavailable';}
+ }catch(error){evidence.quoteState=error?.message==='marriott-cookie-consent-unresolved'?'cookie-consent':quoteStage;}
 
  const precisionObservation={provider:'Marriott',scope:precisionScope(stay),capturedAt,status:'pending',state:details?'detailed-policy-observed':'rate-card-observed',facts,evidence};
  const payable=facts.priceObserved;

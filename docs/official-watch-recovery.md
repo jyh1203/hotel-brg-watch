@@ -43,3 +43,20 @@ Persist public manual review quotes separately from unattended collector attempt
 ## Rebooking-only monitoring
 
 Use config monitoringMode=official-rebooking for the user's total-cost switch strategy. The regular collector skips OTA/Google/BRG verification in this mode while preserving historical data. The home screen compares same-condition, same-currency tax-inclusive totals, with cancellation costs requiring review. Do not apply BRG 1% or booking-age thresholds, ask for booking time, or initiate cancellation/rebooking. Bordeaux's active booked total is €210.80, not its old €278.80.
+
+## Local unattended collection
+
+Use `scripts/marriott-unattended.sh` from a user systemd oneshot service, with
+`MARRIOTT_CDP_HELPER` set to the installation's dedicated Windows Chrome
+owned-target helper and `MARRIOTT_COLLECTION_DATA_DIR` to a private local state
+directory. Include the installed Node bin directory in the unit PATH. Do not
+attach to the user's ordinary browser or export profile cookies into CI.
+The runner locks the state directory, bounds bridge and collector lifetimes,
+requires a loopback relay, and logs full collector output only to private state.
+The collector preserves prior successful rates on failed observations. Exit
+code 2 means at least one stay was not collected, not that all observations
+failed; inspect the per-hotel result and verified payable total independently.
+Test the actual oneshot before arming a Persistent timer. A powered-off
+Windows host, inactive WSL environment, expired login, or human verification
+can interrupt collection. Public Pages and Telegram delivery are separate
+integration steps; do not infer either from a successful local run.

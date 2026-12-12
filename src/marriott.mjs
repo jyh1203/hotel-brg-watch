@@ -1,3 +1,4 @@
+import {dismissMarriottConsent} from './marriott-consent.mjs';
 import { nightsBetween } from "./parse-google-hotels.mjs";
 import { createMarriottRecorder, isMarriottRateRequestUrl } from "./marriott-artifacts.mjs";
 
@@ -147,6 +148,7 @@ async function waitForRoomPageState(page, responseStatus, timeout = 35000) {
 
 export function normalizeMarriottFailureState({ errorMessage = "", stage = "", detectedState = "unknown", authMethod = "none" }) {
   if (detectedState === "blocked") return "blocked";
+  if (detectedState === "cookie-consent" || /marriott-cookie-consent-unresolved/.test(errorMessage)) return "cookie-consent";
   if (detectedState === "captcha") return "captcha";
   if (detectedState === "login-required") return authMethod === "none" ? "login-required" : "session-expired";
   if (detectedState === "sold-out") return "room-unavailable";
@@ -207,20 +209,36 @@ export function readMarriottGuestCounts(){
  return out;
 }
 
-async function pickDate(page, iso) {
+export async function pickDate(page, iso) {
   const month = monthLabel(iso);
   for (let step = 0; step < 13; step += 1) {
-    const table = page.getByRole("table").filter({ hasText: month });
-    if (await table.isVisible().catch(() => false)) {
-      await table.locator("td.available:not(.off)").filter({ hasText: new RegExp(`^${Number(iso.slice(8))}$`) }).click();
+    const table = page.locator("table:visible").filter({has:page.locator("th.month").filter({hasText:new RegExp("^"+month+"$","i")})});
+    if (await table.count() === 1) {
+      const cell = table.locator("td.available:not(.off)").filter({ hasText: new RegExp(`^\\s*${Number(iso.slice(8))}\\s*$`) });
+      const matches = await cell.count();
+      if (matches !== 1) throw new Error(`calendar-date-candidates: ${iso} count=${matches}`);
+      try {
+        await cell.click({timeout:10000});
+      } catch (error) {
+        if (!await dismissMarriottConsent(page)) throw error;
+        await cell.click({timeout:5000});
+      }
       return;
     }
     const before = await page.locator("th.month:visible").allTextContents();
-    await page.locator("th.next.available:visible").click();
+    const next=page.locator("th.next.available:visible");
+    if(await next.count()===1) await next.click({timeout:5000});
+    else {
+      const lastMonth=page.locator("th.month:visible").last();
+      if(!await lastMonth.count()) throw new Error("예약 달력의 월 표시를 확인하지 못했습니다.");
+      await lastMonth.scrollIntoViewIfNeeded({timeout:5000});
+      await lastMonth.hover({timeout:5000});
+      await page.mouse.wheel(0, 650);
+    }
     await page.waitForFunction(
-      previous => Array.from(document.querySelectorAll("th.month")).some(el => !previous.includes(el.textContent)),
+      previous => Array.from(document.querySelectorAll("th.month")).some(el => el.getBoundingClientRect().width && !previous.includes(el.textContent)),
       before,
-      { timeout: 15000 }
+      { timeout: 5000 }
     );
   }
   throw new Error(`달력에서 ${iso} 날짜를 찾지 못했습니다.`);
@@ -282,19 +300,21 @@ export async function collectMarriottRate(context, stay, fx, options = {}) {
     if (options.ownedPageOnly === true) await page.bringToFront();
     const response = await page.goto(officialUrl, { waitUntil: "commit", timeout: 45000 });
     await page.locator("body").waitFor({ state: "attached", timeout: 15000 });
-    const cookie = page.getByRole("button", { name: "Reject All", exact: true });
-    await cookie.waitFor({ state: "visible", timeout: 3000 }).then(() => cookie.click()).catch(() => {});
+    stage = "handling cookie consent";
+    await dismissMarriottConsent(page, {waitMs:3000});
     const roomState = await waitForRoomPageState(page, response?.status());
     if (!["booking-form", "room-page-partial"].includes(roomState.state)) {
       throw new MarriottPageStateError(`객실 페이지 상태: ${roomState.state}`, roomState);
     }
     stage = "opening date picker";
+    await dismissMarriottConsent(page);
     if (!await page.locator(".fromDateSection:visible").count()) {
       await page.getByRole("button", { name: "Check Availability", exact: true }).click({ timeout: 15000 });
       await page.locator(".fromDateSection:visible").waitFor({ state: "visible", timeout: 15000 });
     }
     await page.locator(".fromDateSection:visible").first().click({ timeout: 30000 });
     stage = "selecting dates";
+    await dismissMarriottConsent(page);
     await pickDate(page, stay.checkIn);
     await pickDate(page, stay.checkOut);
     observedDates = await page.evaluate(readMarriottCalendarRange);
