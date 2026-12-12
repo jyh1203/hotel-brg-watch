@@ -177733,6 +177733,89 @@
           }
         }
       ]
+    },
+    {
+      "capturedAt": "2026-12-12T10:21:37.000Z",
+      "fx": {
+        "rates": {
+          "EUR": 1434.19
+        },
+        "dates": {
+          "EUR": "2026-12-11"
+        },
+        "source": "frankfurter.app",
+        "errors": {}
+      },
+      "results": [
+        {
+          "id": "bordeaux-moxy",
+          "hotel": "Moxy Bordeaux",
+          "status": "not-collected",
+          "error": "공식가만 갱신한 실행입니다. Google은 최근 수집 시각을 참고하세요.",
+          "marriott": {
+            "status": "ok",
+            "room": "Moxy Sleeper, Guest room, 1 Queen",
+            "rateName": "Member Rate Flexible",
+            "cancellation": "Free cancellation before 11:59 PM local hotel time on April 9, 2027",
+            "freeCancellation": true,
+            "nightlyAmount": 105,
+            "currency": "EUR",
+            "totalAmount": 210.8,
+            "taxesIncluded": true,
+            "amountBasis": "tax-included",
+            "prepaid": false,
+            "knownPayableTotal": 210.8,
+            "taxInclusiveVerified": true,
+            "listedTaxesAndFees": 9.8,
+            "preTaxVerified": true,
+            "collectionMethod": "official-desktop-ui",
+            "roomPoolCode": "genr",
+            "checkIn": "2027-04-10",
+            "checkOut": "2027-04-12",
+            "adults": 2,
+            "comparable": true,
+            "capturedAt": "2026-12-12T10:21:37.000Z",
+            "totalKrw": 302327,
+            "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
+            "officialUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
+            "note": "공식 reviewguestinformation.mi 재확인: Member Rate Flexible 객실 소계 €201.00(€104+€97) + 세금 €9.80 = €210.80. Non-Member Rate 목록 표시가: €217."
+          }
+        },
+        {
+          "id": "barcelona-four-points",
+          "hotel": "Four Points by Sheraton Barcelona Diagonal",
+          "status": "not-collected",
+          "error": "공식가만 갱신한 실행입니다. Google은 최근 수집 시각을 참고하세요.",
+          "marriott": {
+            "status": "ok",
+            "room": "Classic, Guest room, 1 King Super",
+            "rateName": "Member Flexible Rate",
+            "cancellation": "Free cancellation before 11:59 PM local hotel time on April 11, 2027",
+            "freeCancellation": true,
+            "nightlyAmount": 221,
+            "currency": "EUR",
+            "totalAmount": 665.94,
+            "taxesIncluded": true,
+            "amountBasis": "tax-included",
+            "prepaid": false,
+            "knownPayableTotal": 665.94,
+            "taxInclusiveVerified": true,
+            "listedTaxesAndFees": 110.94,
+            "preTaxVerified": true,
+            "collectionMethod": "official-desktop-ui",
+            "roomPoolCode": "d000000002",
+            "checkIn": "2027-04-13",
+            "checkOut": "2027-04-16",
+            "adults": 2,
+            "comparable": true,
+            "capturedAt": "2026-12-12T10:21:37.000Z",
+            "totalKrw": 955084,
+            "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
+            "officialUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
+            "note": "공식 reviewguestinformation.mi 재확인: Member Flexible Rate 객실 소계 €555.00(€185×3) + 세금 €110.94 = €665.94. Non-Member Rate 목록 표시가: €679."
+          }
+        }
+      ]
     }
   ]
 }

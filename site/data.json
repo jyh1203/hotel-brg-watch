@@ -177733,6 +177733,89 @@
           }
         }
       ]
+    },
+    {
+      "capturedAt": "2026-12-12T10:21:37.000Z",
+      "fx": {
+        "rates": {
+          "EUR": 1434.19
+        },
+        "dates": {
+          "EUR": "2026-12-11"
+        },
+        "source": "frankfurter.app",
+        "errors": {}
+      },
+      "results": [
+        {
+          "id": "bordeaux-moxy",
+          "hotel": "Moxy Bordeaux",
+          "status": "not-collected",
+          "error": "공식가만 갱신한 실행입니다. Google은 최근 수집 시각을 참고하세요.",
+          "marriott": {
+            "status": "ok",
+            "room": "Moxy Sleeper, Guest room, 1 Queen",
+            "rateName": "Member Rate Flexible",
+            "cancellation": "Free cancellation before 11:59 PM local hotel time on April 9, 2027",
+            "freeCancellation": true,
+            "nightlyAmount": 105,
+            "currency": "EUR",
+            "totalAmount": 210.8,
+            "taxesIncluded": true,
+            "amountBasis": "tax-included",
+            "prepaid": false,
+            "knownPayableTotal": 210.8,
+            "taxInclusiveVerified": true,
+            "listedTaxesAndFees": 9.8,
+            "preTaxVerified": true,
+            "collectionMethod": "official-desktop-ui",
+            "roomPoolCode": "genr",
+            "checkIn": "2027-04-10",
+            "checkOut": "2027-04-12",
+            "adults": 2,
+            "comparable": true,
+            "capturedAt": "2026-12-12T10:21:37.000Z",
+            "totalKrw": 302327,
+            "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
+            "officialUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
+            "note": "공식 reviewguestinformation.mi 재확인: Member Rate Flexible 객실 소계 €201.00(€104+€97) + 세금 €9.80 = €210.80. Non-Member Rate 목록 표시가: €217."
+          }
+        },
+        {
+          "id": "barcelona-four-points",
+          "hotel": "Four Points by Sheraton Barcelona Diagonal",
+          "status": "not-collected",
+          "error": "공식가만 갱신한 실행입니다. Google은 최근 수집 시각을 참고하세요.",
+          "marriott": {
+            "status": "ok",
+            "room": "Classic, Guest room, 1 King Super",
+            "rateName": "Member Flexible Rate",
+            "cancellation": "Free cancellation before 11:59 PM local hotel time on April 11, 2027",
+            "freeCancellation": true,
+            "nightlyAmount": 221,
+            "currency": "EUR",
+            "totalAmount": 665.94,
+            "taxesIncluded": true,
+            "amountBasis": "tax-included",
+            "prepaid": false,
+            "knownPayableTotal": 665.94,
+            "taxInclusiveVerified": true,
+            "listedTaxesAndFees": 110.94,
+            "preTaxVerified": true,
+            "collectionMethod": "official-desktop-ui",
+            "roomPoolCode": "d000000002",
+            "checkIn": "2027-04-13",
+            "checkOut": "2027-04-16",
+            "adults": 2,
+            "comparable": true,
+            "capturedAt": "2026-12-12T10:21:37.000Z",
+            "totalKrw": 955084,
+            "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
+            "officialUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
+            "note": "공식 reviewguestinformation.mi 재확인: Member Flexible Rate 객실 소계 €555.00(€185×3) + 세금 €110.94 = €665.94. Non-Member Rate 목록 표시가: €679."
+          }
+        }
+      ]
     }
   ],
   "config": {
@@ -178008,7 +178091,7 @@
     ]
   },
   "collectorStatus": {
-    "capturedAt": "2026-12-12T10:14:16.000Z",
+    "capturedAt": "2026-12-12T10:21:37.000Z",
     "results": [
       {
         "id": "madrid-carlton",
@@ -178139,16 +178222,19 @@
       },
       {
         "id": "bordeaux-moxy",
+        "status": "ok",
+        "state": "ok",
+        "error": null,
+        "capturedAt": "2026-12-12T10:21:37.000Z",
+        "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
         "verification": {
           "schemaVersion": 1,
-          "scope": "[\"bordeaux-moxy\",\"2027-04-10\",\"2027-04-12\",2,0,1,\"EUR\",\"Moxy Sleeper / Guest Room / 1 Queen\",210.8,\"2027-04-09 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-12T04:11:20.059Z",
+          "capturedAt": "2026-12-12T10:21:37.000Z",
           "official": {
             "provider": "Marriott",
-            "scope": "[\"bordeaux-moxy\",\"2027-04-10\",\"2027-04-12\",2,0,1,\"EUR\",\"Moxy Sleeper / Guest Room / 1 Queen\",210.8,\"2027-04-09 23:59 (호텔 현지시간)\"]",
-            "capturedAt": "2026-12-12T04:10:59.524Z",
-            "status": "pending",
-            "state": "detailed-policy-observed",
+            "capturedAt": "2026-12-12T10:21:37.000Z",
+            "status": "ok",
+            "state": "review-quote-verified",
             "facts": {
               "hotelId": "bordeaux-moxy",
               "search": {
@@ -178159,23 +178245,14 @@
                 "rooms": 1
               },
               "roomIdentity": "Moxy Sleeper / Guest Room / 1 Queen",
-              "lowerRefundableDisplayAmounts": [],
-              "lowestPublicRateVerified": true,
               "availabilityVerified": true,
-              "cancellation": {
-                "freeUntil": "2027-04-09T21:59:00.000Z",
-                "penalty": {
-                  "kind": "fixed-amount",
-                  "amount": 108.9,
-                  "currency": "EUR",
-                  "taxesIncluded": null
-                },
-                "evidence": "Rate Details Member Rate Flexible Additional Information Commissionable Rate Holding Your Reservation We will need a credit card number to reserve your room. Cancelling Your Reservation You may cancel your reservation for no charge before 11:59 PM local hotel time on April 9, 2027 (1 day[s] before arrival). Please note that we will assess a fee of 108.90 EUR if you must cancel after this deadline. If you have made a prepayment, we will retain all or part of your prepayment. If not, we will charge your credit card. When You Check-in Please be prepared to show proof of eligibility for your rate (such as a membership card, corporate or government identification card, or proof of your age). Modifying Your Reservation Please be prepared to show proof of eligibility for your rate (such as a membership card, corporate or government identification card, or proof of your age).",
-                "verified": true
+              "price": {
+                "currency": "EUR",
+                "preTaxVerified": true,
+                "preTaxAmount": 201,
+                "knownPayableTotal": 210.8,
+                "taxesAndFees": 9.8
               },
-              "payment": null,
-              "inclusions": null,
-              "price": null,
               "priceObserved": {
                 "currency": "EUR",
                 "roomDisplayAmount": 201,
@@ -178184,83 +178261,43 @@
                 "taxInclusiveVerified": true,
                 "knownPayableTotal": 210.8,
                 "vatStatement": null,
-                "preTaxVerified": false,
-                "vatSeparationVerified": false
+                "preTaxVerified": true,
+                "vatSeparationVerified": true
               }
-            },
-            "evidence": {
-              "rateCard": "Moxy Sleeper, Guest room, 1 Queen\nRoom Details\nRates from\n85EUR Avg / Night\n170 Total Per Room\nHide Rates\n\nSave on this and every stay by joining Marriott Bonvoy at checkout. Membership is free.\n\nFlexible Rate\nMOST POPULAR\n\nFree cancellation before or on Apr 09, 2027\nMember Rate\n100EUR Avg / Night\n201 Total Per Room\nSelect\nNon-Member Rate\n104EUR Avg / Night\n208 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable\n\nPrepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMember Rate\n85EUR Avg / Night\n170 Total Per Room\nSelect\nNon-Member Rate\n88EUR Avg / Night\n177 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable with Breakfast\n\nIncludes breakfast for 2 guests daily at hotel restaurant, prepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMember Rate\n112EUR Avg / Night\n224 Total Per Room\nSelect\nNon-Member Rate\n116EUR Avg / Night\n232 Total Per Room\nSelect\nStay for Breakfast Rate\n\nIncludes breakfast\n\nMember Rate\n129EUR Avg / Night\n258 Total Per Room\nSelect\nNon-Member Rate\n134EUR Avg / Night\n268 Total Per Room\nSelect",
-              "selectedDates": {
-                "checkIn": "2027-04-10",
-                "checkOut": "2027-04-12"
-              },
-              "selectedGuests": {
-                "adults": 2,
-                "children": 0,
-                "rooms": 1
-              },
-              "policyText": "Rate Details Member Rate Flexible Additional Information Commissionable Rate Holding Your Reservation We will need a credit card number to reserve your room. Cancelling Your Reservation You may cancel your reservation for no charge before 11:59 PM local hotel time on April 9, 2027 (1 day[s] before arrival). Please note that we will assess a fee of 108.90 EUR if you must cancel after this deadline. If you have made a prepayment, we will retain all or part of your prepayment. If not, we will charge your credit card. When You Check-in Please be prepared to show proof of eligibility for your rate (such as a membership card, corporate or government identification card, or proof of your age). Modifying Your Reservation Please be prepared to show proof of eligibility for your rate (such as a membership card, corporate or government identification card, or proof of your age).",
-              "policyRequests": [
-                {
-                  "path": "/mi/query/PhoenixBookDTTGetRateDetails",
-                  "status": 200
-                }
-              ],
-              "checkoutRoom": "Moxy Sleeper, Guest room, 1 Queen",
-              "quotePriceLines": [
-                "Summary of Charges",
-                "Sat, Apr 10, 2027",
-                "104.00EUR",
-                "Sun, Apr 11, 2027",
-                "97.00EUR",
-                "Estimated Taxes and Fees",
-                "9.80EUR",
-                "Total for Stay",
-                "210.80EUR"
-              ],
-              "vatStatement": null
             },
             "rate": {
               "status": "ok",
               "room": "Moxy Sleeper, Guest room, 1 Queen",
-              "rateName": "Member Flexible Rate",
+              "rateName": "Member Rate Flexible",
               "currency": "EUR",
-              "totalAmount": 201,
-              "amountBasis": "unknown",
+              "totalAmount": 210.8,
+              "amountBasis": "tax-included",
               "prepaid": false,
               "checkIn": "2027-04-10",
               "checkOut": "2027-04-12",
               "adults": 2,
-              "capturedAt": "2026-12-12T04:11:19.651Z",
+              "capturedAt": "2026-12-12T10:21:37.000Z",
               "freeCancellation": true,
               "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/"
             }
-          },
-          "offers": [],
-          "comparisons": []
-        },
-        "status": "ok",
-        "state": "ok",
-        "error": null,
-        "capturedAt": "2026-12-12T04:11:19.651Z",
-        "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
-        "diagnostics": {
-          "finalUrl": null,
-          "browser": null
+          }
         }
       },
       {
         "id": "barcelona-four-points",
+        "status": "ok",
+        "state": "ok",
+        "error": null,
+        "capturedAt": "2026-12-12T10:21:37.000Z",
+        "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
         "verification": {
           "schemaVersion": 1,
-          "scope": "[\"barcelona-four-points\",\"2027-04-13\",\"2027-04-16\",2,0,1,\"EUR\",\"Classic Room / 1 King Bed\",665.94,\"2027-04-11 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-12T04:12:56.437Z",
+          "capturedAt": "2026-12-12T10:21:37.000Z",
           "official": {
             "provider": "Marriott",
-            "scope": "[\"barcelona-four-points\",\"2027-04-13\",\"2027-04-16\",2,0,1,\"EUR\",\"Classic Room / 1 King Bed\",665.94,\"2027-04-11 23:59 (호텔 현지시간)\"]",
-            "capturedAt": "2026-12-12T04:12:42.136Z",
-            "status": "pending",
-            "state": "detailed-policy-observed",
+            "capturedAt": "2026-12-12T10:21:37.000Z",
+            "status": "ok",
+            "state": "review-quote-verified",
             "facts": {
               "hotelId": "barcelona-four-points",
               "search": {
@@ -178271,23 +178308,14 @@
                 "rooms": 1
               },
               "roomIdentity": "Classic Room / 1 King Bed",
-              "lowerRefundableDisplayAmounts": [],
-              "lowestPublicRateVerified": true,
               "availabilityVerified": true,
-              "cancellation": {
-                "freeUntil": "2027-04-11T21:59:00.000Z",
-                "penalty": {
-                  "kind": "fixed-amount",
-                  "amount": 221.98,
-                  "currency": "EUR",
-                  "taxesIncluded": null
-                },
-                "evidence": "Rate Details Member Flexible Rate Additional Information Commissionable Rate Holding Your Reservation We will need a credit card number to reserve your room. Cancelling Your Reservation You may cancel your reservation for no charge before 11:59 PM local hotel time on April 11, 2027 (2 day[s] before arrival). Please note that we will assess a fee of 221.98 EUR if you must cancel after this deadline. Modifying Your Reservation Please be prepared to show proof of eligibility for your rate (such as a membership card, corporate or government identification card, or proof of your age).",
-                "verified": true
+              "price": {
+                "currency": "EUR",
+                "preTaxVerified": true,
+                "preTaxAmount": 555,
+                "knownPayableTotal": 665.94,
+                "taxesAndFees": 110.94
               },
-              "payment": null,
-              "inclusions": null,
-              "price": null,
               "priceObserved": {
                 "currency": "EUR",
                 "roomDisplayAmount": 555,
@@ -178296,71 +178324,26 @@
                 "taxInclusiveVerified": true,
                 "knownPayableTotal": 665.94,
                 "vatStatement": null,
-                "preTaxVerified": false,
-                "vatSeparationVerified": false
+                "preTaxVerified": true,
+                "vatSeparationVerified": true
               }
-            },
-            "evidence": {
-              "rateCard": "Classic, Guest room, 1 King Super\nRoom Details\nRates from\n167EUR Avg / Night\n501 Total Per Room\nHide Rates\n\nSave on this and every stay by joining Marriott Bonvoy at checkout. Membership is free.\n\nFlexible Rate\nMOST POPULAR\n\nMember Rate\n185EUR Avg / Night\n555 Total Per Room\nSelect\nNon-Member Rate\n189EUR Avg / Night\n567 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable\n\nPrepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMember Rate\n167EUR Avg / Night\n501 Total Per Room\nSelect\nNon-Member Rate\n170EUR Avg / Night\n510 Total Per Room\nSelect\nBed and Brews Package\n\nFree cancellation before or on Apr 11, 2027\nPackage Rate\n193EUR Avg / Night\n579 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable\n\nIncludes breakfast, prepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMember Rate\n197EUR Avg / Night\n591 Total Per Room\nSelect\nNon-Member Rate\n200EUR Avg / Night\n602 Total Per Room\nSelect\nMember Stay for Breakfast Rate\n\nIncludes\n\nFree cancellation before or on Apr 11, 2027\nPackage Rate\n219EUR Avg / Night\n657 Total Per Room\nSelect\nRegular Rate with Breakfast\n\nIncludes breakfast\n\nFree cancellation before or on Apr 11, 2027\nPackage Rate\n223EUR Avg / Night\n669 Total Per Room\nSelect\nDiscover Poblenou\n\nCoolest neighborhood in town, includes breakfast for 2 guests, upgrade to Premium Room, self parking, late check-out 4 pm\n\nFree cancellation before or on Apr 12, 2027\nPackage Rate\n256EUR Avg / Night\n769 Total Per Room\nSelect",
-              "selectedDates": {
-                "checkIn": "2027-04-13",
-                "checkOut": "2027-04-16"
-              },
-              "selectedGuests": {
-                "adults": 2,
-                "children": 0,
-                "rooms": 1
-              },
-              "policyText": "Rate Details Member Flexible Rate Additional Information Commissionable Rate Holding Your Reservation We will need a credit card number to reserve your room. Cancelling Your Reservation You may cancel your reservation for no charge before 11:59 PM local hotel time on April 11, 2027 (2 day[s] before arrival). Please note that we will assess a fee of 221.98 EUR if you must cancel after this deadline. Modifying Your Reservation Please be prepared to show proof of eligibility for your rate (such as a membership card, corporate or government identification card, or proof of your age).",
-              "policyRequests": [
-                {
-                  "path": "/mi/query/PhoenixBookDTTGetRateDetails",
-                  "status": 200
-                }
-              ],
-              "checkoutRoom": "1 King Bed, Classic Room",
-              "quotePriceLines": [
-                "Summary of Charges",
-                "Tue, Apr 13, 2027",
-                "185.00EUR",
-                "Wed, Apr 14, 2027",
-                "185.00EUR",
-                "Thu, Apr 15, 2027",
-                "185.00EUR",
-                "Estimated Taxes and Fees",
-                "110.94EUR",
-                "Total for Stay",
-                "665.94EUR"
-              ],
-              "vatStatement": null
             },
             "rate": {
               "status": "ok",
               "room": "Classic, Guest room, 1 King Super",
               "rateName": "Member Flexible Rate",
               "currency": "EUR",
-              "totalAmount": 555,
-              "amountBasis": "unknown",
+              "totalAmount": 665.94,
+              "amountBasis": "tax-included",
               "prepaid": false,
               "checkIn": "2027-04-13",
               "checkOut": "2027-04-16",
               "adults": 2,
-              "capturedAt": "2026-12-12T04:12:56.159Z",
+              "capturedAt": "2026-12-12T10:21:37.000Z",
               "freeCancellation": true,
               "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/"
             }
-          },
-          "offers": [],
-          "comparisons": []
-        },
-        "status": "ok",
-        "state": "ok",
-        "error": null,
-        "capturedAt": "2026-12-12T04:12:56.159Z",
-        "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
-        "diagnostics": {
-          "finalUrl": null,
-          "browser": null
+          }
         }
       }
     ]
