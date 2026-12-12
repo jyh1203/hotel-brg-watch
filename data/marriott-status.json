@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-12T04:13:00.330Z",
+  "capturedAt": "2026-12-12T09:53:47.000Z",
   "results": [
     {
       "id": "madrid-carlton",
@@ -20,10 +20,10 @@
         "offers": [],
         "comparisons": []
       },
-      "status": "error",
-      "state": "calendar-unavailable",
-      "error": "opening date picker: locator.waitFor: Timeout 15000ms exceeded.",
-      "capturedAt": "2026-12-12T04:08:41.156Z",
+      "status": "unavailable",
+      "state": "room-unavailable",
+      "error": "동일 조건(Standard 1 King) 판매 목록 미노출/매진 (rateListMenu.mi: Standard 2 Twins, Standard Queen만 ALMOST SOLD OUT 표시)",
+      "capturedAt": "2026-12-12T09:53:47.000Z",
       "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/",
       "diagnostics": {
         "stage": "opening date picker",
@@ -52,50 +52,64 @@
     },
     {
       "id": "bilbao-ercilla",
+      "status": "ok",
+      "state": "ok",
+      "error": null,
+      "capturedAt": "2026-12-12T09:53:47.000Z",
+      "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
       "verification": {
         "schemaVersion": 1,
-        "scope": "[\"bilbao-ercilla\",\"2027-04-07\",\"2027-04-10\",2,0,1,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",473,\"2027-04-06 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-12T04:09:34.450Z",
+        "capturedAt": "2026-12-12T09:53:47.000Z",
         "official": {
           "provider": "Marriott",
-          "scope": "[\"bilbao-ercilla\",\"2027-04-07\",\"2027-04-10\",2,0,1,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",473,\"2027-04-06 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-12T04:09:34.449Z",
-          "status": "pending",
-          "state": "calendar-unavailable",
-          "facts": {},
-          "evidence": {},
-          "rate": null
-        },
-        "offers": [],
-        "comparisons": []
-      },
-      "status": "error",
-      "state": "calendar-unavailable",
-      "error": "opening date picker: locator.click: Timeout 15000ms exceeded.",
-      "capturedAt": "2026-12-12T04:09:34.360Z",
-      "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
-      "diagnostics": {
-        "stage": "opening date picker",
-        "responseStatus": null,
-        "finalUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
-        "title": "Boutique Rooms & Suites | Hotel Ercilla de Bilbao, Autograph Collection",
-        "bodyLength": 2999,
-        "selectors": {
-          "dateInput": false,
-          "viewRates": true,
-          "roomCards": true,
-          "rateCards": false,
-          "login": false,
-          "cookieConsent": true
-        },
-        "browser": {
-          "platform": "linux-x64",
-          "headless": false,
-          "channel": "external-chrome-cdp",
-          "executable": null,
-          "persistent": true,
-          "browserVersion": "158.0.8127.108",
-          "authMethod": "cdp-profile"
+          "capturedAt": "2026-12-12T09:53:47.000Z",
+          "status": "ok",
+          "state": "review-quote-verified",
+          "facts": {
+            "hotelId": "bilbao-ercilla",
+            "search": {
+              "checkIn": "2027-04-07",
+              "checkOut": "2027-04-10",
+              "adults": 2,
+              "children": 0,
+              "rooms": 1
+            },
+            "roomIdentity": "Stylish Room / Guest Room / 1 Double Bed",
+            "availabilityVerified": true,
+            "price": {
+              "currency": "EUR",
+              "preTaxVerified": false,
+              "preTaxAmount": null,
+              "knownPayableTotal": 537,
+              "taxesAndFees": 0
+            },
+            "priceObserved": {
+              "currency": "EUR",
+              "roomDisplayAmount": 537,
+              "totalAmount": 537,
+              "listedTaxesAndFees": 0,
+              "taxInclusiveVerified": true,
+              "knownPayableTotal": 537,
+              "vatStatement": null,
+              "preTaxVerified": false,
+              "vatSeparationVerified": false
+            }
+          },
+          "rate": {
+            "status": "ok",
+            "room": "Stylish, Guest room, 1 Double",
+            "rateName": "Non-Member Flexible Rate",
+            "currency": "EUR",
+            "totalAmount": 537,
+            "amountBasis": "tax-included",
+            "prepaid": false,
+            "checkIn": "2027-04-07",
+            "checkOut": "2027-04-10",
+            "adults": 2,
+            "capturedAt": "2026-12-12T09:53:47.000Z",
+            "freeCancellation": true,
+            "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/"
+          }
         }
       }
     },

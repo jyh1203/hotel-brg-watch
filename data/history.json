@@ -177634,6 +177634,55 @@
           }
         }
       ]
+    },
+    {
+      "capturedAt": "2026-12-12T09:53:47.000Z",
+      "fx": {
+        "rates": {
+          "EUR": 1434.19
+        },
+        "dates": {
+          "EUR": "2026-12-11"
+        },
+        "source": "frankfurter.app",
+        "errors": {}
+      },
+      "results": [
+        {
+          "id": "bilbao-ercilla",
+          "hotel": "Hotel Ercilla de Bilbao, Autograph Collection",
+          "status": "not-collected",
+          "error": "공식가만 갱신한 실행입니다. Google은 최근 수집 시각을 참고하세요.",
+          "marriott": {
+            "status": "ok",
+            "room": "Stylish, Guest room, 1 Double",
+            "rateName": "Non-Member Flexible Rate",
+            "cancellation": "Free cancellation before 11:59 PM local hotel time on April 6, 2027",
+            "freeCancellation": true,
+            "nightlyAmount": 179,
+            "currency": "EUR",
+            "totalAmount": 537,
+            "taxesIncluded": true,
+            "amountBasis": "tax-included",
+            "prepaid": false,
+            "knownPayableTotal": 537,
+            "taxInclusiveVerified": true,
+            "listedTaxesAndFees": 0,
+            "preTaxVerified": false,
+            "collectionMethod": "official-desktop-ui",
+            "roomPoolCode": "genr",
+            "checkIn": "2027-04-07",
+            "checkOut": "2027-04-10",
+            "adults": 2,
+            "comparable": true,
+            "capturedAt": "2026-12-12T09:53:47.000Z",
+            "totalKrw": 770160,
+            "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
+            "officialUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
+            "note": "공식 비로그인 UI(reviewguestinformation.mi) 확인: Non-Member Flexible Rate 세금 포함 총액 €537.00(별도 세금 없음). rateListMenu.mi Member Rate 표시가: 세전 €520 / 세금 포함 €521."
+          }
+        }
+      ]
     }
   ]
 }
