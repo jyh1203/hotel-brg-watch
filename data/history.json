@@ -177683,6 +177683,56 @@
           }
         }
       ]
+    },
+    {
+      "capturedAt": "2026-12-12T10:14:16.000Z",
+      "fx": {
+        "rates": {
+          "EUR": 1434.19
+        },
+        "dates": {
+          "EUR": "2026-12-11"
+        },
+        "source": "frankfurter.app",
+        "errors": {}
+      },
+      "results": [
+        {
+          "id": "madrid-carlton",
+          "hotel": "AC Hotel Carlton Madrid",
+          "status": "not-collected",
+          "error": "공식가만 갱신한 실행입니다. Google은 최근 수집 시각을 참고하세요.",
+          "marriott": {
+            "status": "ok",
+            "room": "Standard 2 Twins Room, Guest room, 2 Twin",
+            "rateName": "Member Rate Stay Longer on Us",
+            "cancellation": "Free cancellation before 11:59 PM local hotel time on April 2, 2027",
+            "freeCancellation": true,
+            "nightlyAmount": 183,
+            "currency": "EUR",
+            "totalAmount": 733.6,
+            "taxesIncluded": true,
+            "amountBasis": "tax-included",
+            "prepaid": false,
+            "knownPayableTotal": 733.6,
+            "taxInclusiveVerified": true,
+            "listedTaxesAndFees": 66.69,
+            "preTaxVerified": true,
+            "collectionMethod": "official-desktop-ui",
+            "roomPoolCode": "twin",
+            "checkIn": "2027-04-03",
+            "checkOut": "2027-04-07",
+            "adults": 2,
+            "comparable": true,
+            "isAlternativeRoom": true,
+            "capturedAt": "2026-12-12T10:14:16.000Z",
+            "totalKrw": 1052122,
+            "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/",
+            "officialUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/",
+            "note": "동일 객실(Standard King) 매진으로 무료취소 최저가 대체 객실(Standard 2 Twins / Standard Queen 동일가) 비교. 객실 소계 €666.90 + 세금 €66.69 = €733.60 (reviewguestinformation.mi 확인). Non-Member 무료취소 최저가는 €772 표시."
+          }
+        }
+      ]
     }
   ]
 }
