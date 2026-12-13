@@ -10,6 +10,7 @@ on:
     paths:
       - "config/stays.json"
       - "site/data.json"
+      - "site/official-data.json"
       - "site/app.js"
       - "site/*.js"
       - "site/*.css"
