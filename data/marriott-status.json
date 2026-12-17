@@ -1,16 +1,16 @@
 {
-  "capturedAt": "2026-12-16T01:06:54.838Z",
+  "capturedAt": "2026-12-17T01:06:42.416Z",
   "results": [
     {
       "id": "madrid-carlton",
       "verification": {
         "schemaVersion": 1,
         "scope": "[\"madrid-carlton\",\"2027-04-03\",\"2027-04-07\",2,0,1,\"EUR\",\"Standard King Room / Guest Room / 1 King\",733.6,\"2027-04-02 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-16T01:02:15.719Z",
+        "capturedAt": "2026-12-17T01:02:05.435Z",
         "official": {
           "provider": "Marriott",
           "scope": "[\"madrid-carlton\",\"2027-04-03\",\"2027-04-07\",2,0,1,\"EUR\",\"Standard King Room / Guest Room / 1 King\",733.6,\"2027-04-02 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-16T01:02:01.757Z",
+          "capturedAt": "2026-12-17T01:01:52.507Z",
           "status": "pending",
           "state": "detailed-policy-observed",
           "facts": {
@@ -77,7 +77,7 @@
             "checkIn": "2027-04-03",
             "checkOut": "2027-04-07",
             "adults": 2,
-            "capturedAt": "2026-12-16T01:02:15.470Z",
+            "capturedAt": "2026-12-17T01:02:05.113Z",
             "freeCancellation": true,
             "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/"
           }
@@ -88,7 +88,7 @@
       "status": "ok",
       "state": "ok",
       "error": null,
-      "capturedAt": "2026-12-16T01:02:15.470Z",
+      "capturedAt": "2026-12-17T01:02:05.113Z",
       "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/",
       "diagnostics": {
         "finalUrl": null,
@@ -100,11 +100,11 @@
       "verification": {
         "schemaVersion": 1,
         "scope": "[\"bilbao-ercilla\",\"2027-04-07\",\"2027-04-10\",2,0,1,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",473,\"2027-04-06 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-16T01:03:44.685Z",
+        "capturedAt": "2026-12-17T01:03:35.448Z",
         "official": {
           "provider": "Marriott",
           "scope": "[\"bilbao-ercilla\",\"2027-04-07\",\"2027-04-10\",2,0,1,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",473,\"2027-04-06 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-16T01:03:31.913Z",
+          "capturedAt": "2026-12-17T01:03:22.262Z",
           "status": "pending",
           "state": "detailed-policy-observed",
           "facts": {
@@ -169,7 +169,7 @@
             "checkIn": "2027-04-07",
             "checkOut": "2027-04-10",
             "adults": 2,
-            "capturedAt": "2026-12-16T01:03:44.399Z",
+            "capturedAt": "2026-12-17T01:03:35.194Z",
             "freeCancellation": true,
             "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/"
           }
@@ -180,7 +180,7 @@
       "status": "ok",
       "state": "ok",
       "error": null,
-      "capturedAt": "2026-12-16T01:03:44.399Z",
+      "capturedAt": "2026-12-17T01:03:35.194Z",
       "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
       "diagnostics": {
         "finalUrl": null,
@@ -192,11 +192,11 @@
       "verification": {
         "schemaVersion": 1,
         "scope": "[\"bordeaux-moxy\",\"2027-04-10\",\"2027-04-12\",2,0,1,\"EUR\",\"Moxy Sleeper / Guest Room / 1 Queen\",210.8,\"2027-04-09 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-16T01:05:17.821Z",
+        "capturedAt": "2026-12-17T01:05:07.511Z",
         "official": {
           "provider": "Marriott",
           "scope": "[\"bordeaux-moxy\",\"2027-04-10\",\"2027-04-12\",2,0,1,\"EUR\",\"Moxy Sleeper / Guest Room / 1 Queen\",210.8,\"2027-04-09 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-16T01:05:05.513Z",
+          "capturedAt": "2026-12-17T01:04:54.422Z",
           "status": "pending",
           "state": "detailed-policy-observed",
           "facts": {
@@ -281,7 +281,7 @@
             "checkIn": "2027-04-10",
             "checkOut": "2027-04-12",
             "adults": 2,
-            "capturedAt": "2026-12-16T01:05:17.464Z",
+            "capturedAt": "2026-12-17T01:05:07.260Z",
             "freeCancellation": true,
             "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/"
           }
@@ -292,7 +292,7 @@
       "status": "ok",
       "state": "ok",
       "error": null,
-      "capturedAt": "2026-12-16T01:05:17.464Z",
+      "capturedAt": "2026-12-17T01:05:07.260Z",
       "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
       "diagnostics": {
         "finalUrl": null,
@@ -304,11 +304,11 @@
       "verification": {
         "schemaVersion": 1,
         "scope": "[\"barcelona-four-points\",\"2027-04-13\",\"2027-04-16\",2,0,1,\"EUR\",\"Classic Room / 1 King Bed\",665.94,\"2027-04-11 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-16T01:06:52.243Z",
+        "capturedAt": "2026-12-17T01:06:39.798Z",
         "official": {
           "provider": "Marriott",
           "scope": "[\"barcelona-four-points\",\"2027-04-13\",\"2027-04-16\",2,0,1,\"EUR\",\"Classic Room / 1 King Bed\",665.94,\"2027-04-11 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-16T01:06:38.974Z",
+          "capturedAt": "2026-12-17T01:06:27.125Z",
           "status": "pending",
           "state": "detailed-policy-observed",
           "facts": {
@@ -395,7 +395,7 @@
             "checkIn": "2027-04-13",
             "checkOut": "2027-04-16",
             "adults": 2,
-            "capturedAt": "2026-12-16T01:06:52.024Z",
+            "capturedAt": "2026-12-17T01:06:39.575Z",
             "freeCancellation": true,
             "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/"
           }
@@ -406,7 +406,7 @@
       "status": "ok",
       "state": "ok",
       "error": null,
-      "capturedAt": "2026-12-16T01:06:52.024Z",
+      "capturedAt": "2026-12-17T01:06:39.575Z",
       "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
       "diagnostics": {
         "finalUrl": null,
