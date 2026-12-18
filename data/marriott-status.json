@@ -1,16 +1,16 @@
 {
-  "capturedAt": "2026-12-17T01:06:42.416Z",
+  "capturedAt": "2026-12-18T01:07:54.977Z",
   "results": [
     {
       "id": "madrid-carlton",
       "verification": {
         "schemaVersion": 1,
         "scope": "[\"madrid-carlton\",\"2027-04-03\",\"2027-04-07\",2,0,1,\"EUR\",\"Standard King Room / Guest Room / 1 King\",733.6,\"2027-04-02 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-17T01:02:05.435Z",
+        "capturedAt": "2026-12-18T01:02:58.510Z",
         "official": {
           "provider": "Marriott",
           "scope": "[\"madrid-carlton\",\"2027-04-03\",\"2027-04-07\",2,0,1,\"EUR\",\"Standard King Room / Guest Room / 1 King\",733.6,\"2027-04-02 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-17T01:01:52.507Z",
+          "capturedAt": "2026-12-18T01:02:43.492Z",
           "status": "pending",
           "state": "detailed-policy-observed",
           "facts": {
@@ -77,7 +77,7 @@
             "checkIn": "2027-04-03",
             "checkOut": "2027-04-07",
             "adults": 2,
-            "capturedAt": "2026-12-17T01:02:05.113Z",
+            "capturedAt": "2026-12-18T01:02:58.091Z",
             "freeCancellation": true,
             "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/"
           }
@@ -88,7 +88,7 @@
       "status": "ok",
       "state": "ok",
       "error": null,
-      "capturedAt": "2026-12-17T01:02:05.113Z",
+      "capturedAt": "2026-12-18T01:02:58.091Z",
       "sourceUrl": "https://www.marriott.com/en-us/hotels/madca-ac-hotel-carlton-madrid/rooms/",
       "diagnostics": {
         "finalUrl": null,
@@ -100,11 +100,11 @@
       "verification": {
         "schemaVersion": 1,
         "scope": "[\"bilbao-ercilla\",\"2027-04-07\",\"2027-04-10\",2,0,1,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",473,\"2027-04-06 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-17T01:03:35.448Z",
+        "capturedAt": "2026-12-18T01:04:30.281Z",
         "official": {
           "provider": "Marriott",
           "scope": "[\"bilbao-ercilla\",\"2027-04-07\",\"2027-04-10\",2,0,1,\"EUR\",\"Stylish Room / Guest Room / 1 Double Bed\",473,\"2027-04-06 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-17T01:03:22.262Z",
+          "capturedAt": "2026-12-18T01:04:17.453Z",
           "status": "pending",
           "state": "detailed-policy-observed",
           "facts": {
@@ -169,7 +169,7 @@
             "checkIn": "2027-04-07",
             "checkOut": "2027-04-10",
             "adults": 2,
-            "capturedAt": "2026-12-17T01:03:35.194Z",
+            "capturedAt": "2026-12-18T01:04:29.930Z",
             "freeCancellation": true,
             "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/"
           }
@@ -180,7 +180,7 @@
       "status": "ok",
       "state": "ok",
       "error": null,
-      "capturedAt": "2026-12-17T01:03:35.194Z",
+      "capturedAt": "2026-12-18T01:04:29.930Z",
       "sourceUrl": "https://www.marriott.com/en-us/hotels/bioak-hotel-ercilla-de-bilbao-autograph-collection/rooms/",
       "diagnostics": {
         "finalUrl": null,
@@ -192,11 +192,11 @@
       "verification": {
         "schemaVersion": 1,
         "scope": "[\"bordeaux-moxy\",\"2027-04-10\",\"2027-04-12\",2,0,1,\"EUR\",\"Moxy Sleeper / Guest Room / 1 Queen\",210.8,\"2027-04-09 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-17T01:05:07.511Z",
+        "capturedAt": "2026-12-18T01:06:11.216Z",
         "official": {
           "provider": "Marriott",
           "scope": "[\"bordeaux-moxy\",\"2027-04-10\",\"2027-04-12\",2,0,1,\"EUR\",\"Moxy Sleeper / Guest Room / 1 Queen\",210.8,\"2027-04-09 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-17T01:04:54.422Z",
+          "capturedAt": "2026-12-18T01:05:51.458Z",
           "status": "pending",
           "state": "detailed-policy-observed",
           "facts": {
@@ -211,7 +211,7 @@
             "roomIdentity": "Moxy Sleeper / Guest Room / 1 Queen",
             "lowerRefundableDisplayAmounts": [],
             "lowestPublicRateVerified": true,
-            "availabilityVerified": true,
+            "availabilityVerified": false,
             "cancellation": {
               "freeUntil": "2027-04-09T21:59:00.000Z",
               "penalty": {
@@ -225,18 +225,7 @@
             },
             "payment": null,
             "inclusions": null,
-            "price": null,
-            "priceObserved": {
-              "currency": "EUR",
-              "roomDisplayAmount": 201,
-              "totalAmount": 210.8,
-              "listedTaxesAndFees": 9.8,
-              "taxInclusiveVerified": true,
-              "knownPayableTotal": 210.8,
-              "vatStatement": null,
-              "preTaxVerified": false,
-              "vatSeparationVerified": false
-            }
+            "price": null
           },
           "evidence": {
             "rateCard": "Moxy Sleeper, Guest room, 1 Queen\nRoom Details\nRates from\n85EUR Avg / Night\n170 Total Per Room\nHide Rates\n\nSave on this and every stay by joining Marriott Bonvoy at checkout. Membership is free.\n\nFlexible Rate\nMOST POPULAR\n\nFree cancellation before or on Apr 09, 2027\nMEMBERS SAVE €7\nMember Rate\n100EUR Avg / Night\n201 Total Per Room\nSelect\nNon-Member Rate\n104EUR Avg / Night\n208 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable\n\nPrepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMEMBERS SAVE €7\nMember Rate\n85EUR Avg / Night\n170 Total Per Room\nSelect\nNon-Member Rate\n88EUR Avg / Night\n177 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable with Breakfast\n\nIncludes breakfast for 2 guests daily at hotel restaurant, prepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMEMBERS SAVE €8\nMember Rate\n112EUR Avg / Night\n224 Total Per Room\nSelect\nNon-Member Rate\n116EUR Avg / Night\n232 Total Per Room\nSelect\nStay for Breakfast Rate\n\nIncludes breakfast\n\nMEMBERS SAVE €10\nMember Rate\n129EUR Avg / Night\n258 Total Per Room\nSelect\nNon-Member Rate\n134EUR Avg / Night\n268 Total Per Room\nSelect",
@@ -256,19 +245,7 @@
                 "status": 200
               }
             ],
-            "checkoutRoom": "Moxy Sleeper, Guest room, 1 Queen",
-            "quotePriceLines": [
-              "Summary of Charges",
-              "Sat, Apr 10, 2027",
-              "104.00EUR",
-              "Sun, Apr 11, 2027",
-              "97.00EUR",
-              "Estimated Taxes and Fees",
-              "9.80EUR",
-              "Total for Stay",
-              "210.80EUR"
-            ],
-            "vatStatement": null
+            "quoteState": "quote-details-unavailable"
           },
           "rate": {
             "status": "ok",
@@ -281,7 +258,7 @@
             "checkIn": "2027-04-10",
             "checkOut": "2027-04-12",
             "adults": 2,
-            "capturedAt": "2026-12-17T01:05:07.260Z",
+            "capturedAt": "2026-12-18T01:06:11.060Z",
             "freeCancellation": true,
             "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/"
           }
@@ -292,7 +269,7 @@
       "status": "ok",
       "state": "ok",
       "error": null,
-      "capturedAt": "2026-12-17T01:05:07.260Z",
+      "capturedAt": "2026-12-18T01:06:11.060Z",
       "sourceUrl": "https://www.marriott.com/en-us/hotels/bodox-moxy-bordeaux/rooms/",
       "diagnostics": {
         "finalUrl": null,
@@ -304,11 +281,11 @@
       "verification": {
         "schemaVersion": 1,
         "scope": "[\"barcelona-four-points\",\"2027-04-13\",\"2027-04-16\",2,0,1,\"EUR\",\"Classic Room / 1 King Bed\",665.94,\"2027-04-11 23:59 (호텔 현지시간)\"]",
-        "capturedAt": "2026-12-17T01:06:39.798Z",
+        "capturedAt": "2026-12-18T01:07:52.377Z",
         "official": {
           "provider": "Marriott",
           "scope": "[\"barcelona-four-points\",\"2027-04-13\",\"2027-04-16\",2,0,1,\"EUR\",\"Classic Room / 1 King Bed\",665.94,\"2027-04-11 23:59 (호텔 현지시간)\"]",
-          "capturedAt": "2026-12-17T01:06:27.125Z",
+          "capturedAt": "2026-12-18T01:07:32.890Z",
           "status": "pending",
           "state": "detailed-policy-observed",
           "facts": {
@@ -323,7 +300,7 @@
             "roomIdentity": "Classic Room / 1 King Bed",
             "lowerRefundableDisplayAmounts": [],
             "lowestPublicRateVerified": true,
-            "availabilityVerified": true,
+            "availabilityVerified": false,
             "cancellation": {
               "freeUntil": "2027-04-11T21:59:00.000Z",
               "penalty": {
@@ -337,18 +314,7 @@
             },
             "payment": null,
             "inclusions": null,
-            "price": null,
-            "priceObserved": {
-              "currency": "EUR",
-              "roomDisplayAmount": 555,
-              "totalAmount": 665.94,
-              "listedTaxesAndFees": 110.94,
-              "taxInclusiveVerified": true,
-              "knownPayableTotal": 665.94,
-              "vatStatement": null,
-              "preTaxVerified": false,
-              "vatSeparationVerified": false
-            }
+            "price": null
           },
           "evidence": {
             "rateCard": "Classic, Guest room, 1 King Super\nRoom Details\nRates from\n167EUR Avg / Night\n501 Total Per Room\nHide Rates\n\nSave on this and every stay by joining Marriott Bonvoy at checkout. Membership is free.\n\nFlexible Rate\nMOST POPULAR\n\nMEMBERS SAVE €12\nMember Rate\n185EUR Avg / Night\n555 Total Per Room\nSelect\nNon-Member Rate\n189EUR Avg / Night\n567 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable\n\nPrepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMEMBERS SAVE €9\nMember Rate\n167EUR Avg / Night\n501 Total Per Room\nSelect\nNon-Member Rate\n170EUR Avg / Night\n510 Total Per Room\nSelect\nBed and Brews Package\n\nFree cancellation before or on Apr 11, 2027\nPackage Rate\n193EUR Avg / Night\n579 Total Per Room\nSelect\nPrepay Non-refundable Non-changeable\n\nIncludes breakfast, prepay in full, non-refundable if cancelled more than 1 day after booking, no changes\n\nMEMBERS SAVE €11\nMember Rate\n197EUR Avg / Night\n591 Total Per Room\nSelect\nNon-Member Rate\n200EUR Avg / Night\n602 Total Per Room\nSelect\nMember Stay for Breakfast Rate\n\nIncludes\n\nFree cancellation before or on Apr 11, 2027\nPackage Rate\n219EUR Avg / Night\n657 Total Per Room\nSelect\nRegular Rate with Breakfast\n\nIncludes breakfast\n\nFree cancellation before or on Apr 11, 2027\nPackage Rate\n223EUR Avg / Night\n669 Total Per Room\nSelect\nDiscover Poblenou\n\nCoolest neighborhood in town, includes breakfast for 2 guests, upgrade to Premium Room, self parking, late check-out 4 pm\n\nFree cancellation before or on Apr 12, 2027\nPackage Rate\n256EUR Avg / Night\n769 Total Per Room\nSelect",
@@ -368,21 +334,7 @@
                 "status": 200
               }
             ],
-            "checkoutRoom": "1 King Bed, Classic Room",
-            "quotePriceLines": [
-              "Summary of Charges",
-              "Tue, Apr 13, 2027",
-              "185.00EUR",
-              "Wed, Apr 14, 2027",
-              "185.00EUR",
-              "Thu, Apr 15, 2027",
-              "185.00EUR",
-              "Estimated Taxes and Fees",
-              "110.94EUR",
-              "Total for Stay",
-              "665.94EUR"
-            ],
-            "vatStatement": null
+            "quoteState": "quote-details-unavailable"
           },
           "rate": {
             "status": "ok",
@@ -395,7 +347,7 @@
             "checkIn": "2027-04-13",
             "checkOut": "2027-04-16",
             "adults": 2,
-            "capturedAt": "2026-12-17T01:06:39.575Z",
+            "capturedAt": "2026-12-18T01:07:52.221Z",
             "freeCancellation": true,
             "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/"
           }
@@ -406,7 +358,7 @@
       "status": "ok",
       "state": "ok",
       "error": null,
-      "capturedAt": "2026-12-17T01:06:39.575Z",
+      "capturedAt": "2026-12-18T01:07:52.221Z",
       "sourceUrl": "https://www.marriott.com/en-us/hotels/bcnfp-four-points-barcelona-diagonal/rooms/",
       "diagnostics": {
         "finalUrl": null,
