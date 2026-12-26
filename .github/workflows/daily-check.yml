@@ -2,30 +2,6 @@ name: Daily hotel price check
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "30 15 * * *" # 00:30 Asia/Seoul
-    - cron: "17 21 * * *" # 06:17 Asia/Seoul fallback if GitHub delays the primary run
-  push:
-    branches: [main]
-    paths:
-      - "config/stays.json"
-      - "site/data.json"
-      - "site/official-data.json"
-      - "site/app.js"
-      - "site/*.js"
-      - "site/*.css"
-      - "site/marriott-status.js"
-      - "src/**"
-      - "test/**"
-      - "site/index.html"
-      - "site/goseong/**"
-      - "site/card-guide.html"
-      - "site/trip.html"
-      - "site/trip_osaka.html"
-      - "site/trip_gunsan.html"
-      - "site/pyeongchang.html"
-      - "site/style.css"
-      - ".github/workflows/daily-check.yml"
 
 permissions:
   contents: write
